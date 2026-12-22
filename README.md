@@ -1,6 +1,6 @@
 # Job Board
 
-M3 adds employer job management, categories, accounts, protected workspaces and profiles to the responsive shell, ASP.NET Core API and PostgreSQL schema. Public job discovery belongs to a later milestone.
+Job Board supports public job discovery, employer posting management and protected account workspaces. The React client talks to the ASP.NET Core API and PostgreSQL. Application submission and saved jobs are outside M4.
 
 ## Prerequisites
 
@@ -72,6 +72,26 @@ Run the development provisioning command above once after updating to M3. It als
 
 Sign in as an Employer, complete the company name, description and location, then open Manage jobs at /employer/jobs. Use Create job to publish. Monthly salary is in PKR. A job expires at the start of the day after its deadline in Asia/Karachi. Closed and expired jobs stay in the list. Delete archives a posting and keeps existing application relationships. See [US3 walkthrough](docs/verification/US3.md) and [G3 results](docs/verification/M3.md).
 
+## Public job discovery
+
+Browse /, /jobs or /jobs/{id} without an account. The search box matches fragments of titles, companies and descriptions. Location is a whole city name. Monthly PKR ranges overlap inclusively. Posted dates are inclusive in Pakistan Standard Time. Clear filters keeps the keyword. Remove it in the search box to return to all jobs.
+
+GET /api/v1/jobs accepts q, categoryId, location, jobType, minSalary, maxSalary, postedFrom, postedTo, sort, page and pageSize. Dates use YYYY-MM-DD. Choose newest, salary or deadline for descending posting time, descending maximum salary or ascending deadline. All ties use ascending job ID. The default page size is 12 and the maximum is 100. GET /api/v1/jobs/{id} returns only open postings and gives 404 for unavailable jobs.
+
+### Optional synthetic development dataset
+
+After the database setup and account initialization, run this from the root. It uses six reserved synthetic employers and the local development employer password. Use only in a local demonstration database. Running the command again skips existing jobs. Normal startup and ordinary account seeding skip this dataset.
+
+```powershell
+. ./scripts/Use-Local.ps1
+$env:Seed__Enabled = 'true'
+try {
+  dotnet run --project backend/JobBoard.Api --no-launch-profile -- --seed-development --seed-discovery
+} finally { $env:Seed__Enabled = 'false' }
+```
+
+The fixture includes 1,024 initially open postings and four unavailable controls. The first run anchors dates at UTC midnight. Existing dates are retained, so availability changes naturally as the dataset ages. Search for Orbit to inspect a 25-job example with tied dates. See [the M4 walkthrough](docs/verification/US4.md), [performance measurements](docs/verification/search.md) and [G4 evidence](docs/verification/M4.md).
+
 ## Run locally
 
 Terminal 1, including subsequent restarts after setup:
@@ -90,12 +110,12 @@ Terminal 2:
 npm.cmd --prefix frontend run dev -- --host localhost --port 5173 --strictPort
 ```
 
-Open [the shell](https://localhost:5173), [Swagger](https://localhost:7043/swagger/index.html) or [readiness](https://localhost:7043/health/ready). Development Swagger exposes readiness and the [account, profile and job management APIs](specs/001-job-board/contracts/api.md). Vite uses the ignored localhost key. Only the public API base is passed through VITE_ settings. For production use a same-origin HTTPS host, build without the development VITE_API_BASE_URL and configure the host to send the headers in frontend/public/_headers.
+Open [the shell](https://localhost:5173), [Swagger](https://localhost:7043/swagger/index.html) or [readiness](https://localhost:7043/health/ready). Development Swagger exposes readiness and the [account, profile, job management and discovery APIs](specs/001-job-board/contracts/api.md). Vite uses the ignored localhost key. Only the public API base is passed through VITE_ settings. For production use a same-origin HTTPS host, build without the development VITE_API_BASE_URL and configure the host to send the headers in frontend/public/_headers.
 
 ## Manual checks and shutdown
 
 1. In Postman GET https://localhost:7043/health/ready without credentials. Expect 200 and {"ready":true}. Inspect /swagger/v1/swagger.json.
-2. Navigate to Service status with Tab. Activate Check again. Expect Connected. Stop the API using Ctrl+C and retry. Expect Unavailable and an actionable Retry button. Restart the API and retry again.
+2. On the homepage expand Service status and activate Check again. Expect Connected. Stop the API and retry. Expect Unavailable and a Retry button. Restart the API and retry.
 3. Verify the layout at 360px and desktop width. If localhost TLS fails, confirm the certificate is trusted and matches the exported key. For readiness 503, check Compose status, role isolation and applied migration history. Do not reset data.
 4. Press Ctrl+C in each application terminal. In the configured terminal run `docker compose stop db`. This preserves data.
 
