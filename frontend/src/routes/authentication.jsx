@@ -2,18 +2,18 @@ import {jobRoutes, EmployerSummary} from './jobManagement'
 import { CandidateProfile } from '../pages/CandidateProfile'
 import { CompanyProfile } from '../pages/CompanyProfile'
 import { Dashboard } from './profiles'
-import { Routes, Route, Link, Navigate, useLocation } from 'react-router'
+import { Routes, Route, Navigate, useLocation } from 'react-router'
 import { AuthProvider } from '../auth/AuthContext'
 import { home, useAuthentication } from '../hooks/useAuthentication'
 import { ProtectedRoute } from './ProtectedRoute'
 import { Access } from '../pages/Access'
-import { AppLayout } from '../layouts/AppLayout'
+import { discoveryRoutes } from './jobDiscovery'
 
 function BoardRoutes({check}) {
   const {user} = useAuthentication()
   const location = useLocation()
   return <Routes>
-    <Route path="/" element={<AppLayout check={check} access={<Link className="font-bold text-teal-800" to={user?home(user.role):'/login'}>{user?'Dashboard':'Sign in'}</Link>}/>}/>
+    {discoveryRoutes(check)}
     <Route path="/login" element={<Access/>}/>
     <Route path="/register" element={<Access registerMode/>}/>
     {['Candidate','Employer','Administrator'].map(role =>

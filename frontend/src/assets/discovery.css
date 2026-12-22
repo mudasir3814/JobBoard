@@ -1,0 +1,55 @@
+.discovery { overflow-wrap:anywhere }
+.public-bar,.join { background:#133744; color:white; font-weight:600 }
+.discovery button, .discovery summary { cursor:pointer }
+.discovery button:disabled { opacity:.5; cursor:default }
+.discovery :is(button,a):hover { text-decoration:underline }
+.discovery .action { display:inline-flex; gap:9px; justify-content:center; align-items:center; border-radius:12px; padding:13px 20px; background:#07665d; color:white; font-weight:650 }
+.discovery :is(.public-bar,.join) .action { color:#113944; background:#90e1cb }
+.discovery :is(.public-bar,.join) :focus-visible { outline-color:#ffe09b }
+.intro { background:linear-gradient(115deg,#ddf3e9,#c4ebdf); padding:clamp(24px,5vw,56px) }
+.intro h1 { margin:18px 0 36px; position:relative; z-index:1 }
+.intro h1 span,.section-line a { color:#07665d }
+.eyebrow { font-size:13px; text-transform:uppercase; font-weight:700; letter-spacing:.12em; color:#205d54 }
+.intro .skyline { bottom:13%; width:43% }
+.quick-search { display:flex; position:relative; z-index:1; gap:14px; background:white; border-radius:18px; padding:12px; box-shadow:0 8px 30px #13374412 }
+.quick-search label { display:flex; align-items:center; gap:10px; flex:1; min-width:0; padding:10px; color:#09675f }
+.quick-search label:first-child { flex:2 }
+.quick-search input { min-width:0; width:100%; color:#133744 }
+.quick-search input::placeholder { color:#546470 }
+.quick-search svg { flex:none; width:20px }
+.chip { display:inline-flex; background:white; padding:8px 14px; font-size:14px; border-radius:30px; border:1px solid #ccdcd8; font-weight:600 }
+.section-line,.join { display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px; align-items:center; margin-bottom:20px }
+.section-line h2,.section-line h1 { font-size:clamp(26px,4vw,36px); letter-spacing:-.045em }
+.join { padding:32px; margin-top:40px; border-radius:20px }
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:18px }
+.vacancy { position:relative; display:flex; flex-direction:column; padding:22px; transition:border-color .2s }
+.vacancy:hover { border-color:#088474 }
+.vacancy h3 a { display:flex; justify-content:space-between; gap:10px; font-size:21px; font-weight:700; line-height:1.25; letter-spacing:-.025em; margin:20px 0 14px }
+.vacancy h3 a::after { content:''; position:absolute; inset:0 }
+.vacancy h3 svg { flex:none; color:#09675f }
+.monogram { display:grid; place-items:center; width:44px; height:44px; flex:none; font-weight:700; background:#d7f0e7; border-radius:12px }
+.vacancy:nth-child(3n+2) .monogram { background:#ffedbf }
+.vacancy:nth-child(3n) .monogram { background:#e3e6ff }
+.listing-layout { display:grid; grid-template-columns:270px minmax(0,1fr); gap:24px; align-items:start }
+.discovery select { background:white; border:1px solid #738889; border-radius:8px; padding:9px }
+.filters { padding:20px }
+.filters select { display:block; width:100%; margin-top:6px; font-weight:400 }
+.filters fieldset { min-width:0 }
+.discovery .mobile-toggle { display:none }
+@media(max-width:860px){
+  .listing-layout { display:block }
+  .discovery .mobile-toggle { display:inline-flex; margin-bottom:14px }
+  .filters { display:none }
+  .filters.revealed { display:block; position:fixed; inset:0 0 0 auto; width:min(360px,100%); z-index:5; overflow:auto; border-radius:0; box-shadow:-40vw 0 0 60vw #13374466 }
+  .intro .skyline { width:56%; margin-top:-24px }
+  .public-bar nav { gap:14px; font-size:14px }
+  .public-bar nav>a:first-child { width:100% }
+}
+@media(max-width:640px){
+  .quick-search { flex-direction:column; gap:6px }
+  .quick-search label { border-bottom:1px solid #d7e2dc }
+  .intro h1 { font-size:clamp(34px,10vw,52px) }
+  .intro { padding:20px }
+  .intro .skyline { width:76% }
+  .join { padding:22px }
+}

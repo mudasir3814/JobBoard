@@ -34,7 +34,7 @@ export function ProtectedRoute({role}) {
   }
   return <>
     <header className="bg-white"><div className="wrap flex flex-wrap justify-between items-center gap-4 py-5">
-      <Brand/><button className="inline-flex gap-2 cursor-pointer" disabled={state==='leaving'} onClick={signOut}><LogOut/>Sign out</button>
+      <Link to="/"><Brand/></Link><Link to="/jobs">Browse jobs</Link><button className="inline-flex gap-2 cursor-pointer" disabled={state==='leaving'} onClick={signOut}><LogOut/>Sign out</button>
     </div></header>
     <div className="wrap grid gap-6 md:grid-cols-[210px_minmax(0,1fr)] py-8">
       <nav className="rail" aria-label={role}><strong>{role}</strong>

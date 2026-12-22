@@ -53,7 +53,7 @@ export function Access({registerMode}) {
         {state?.created && <p role="status">Account created. Sign in to continue.</p>}
         {state?.failed && <p role="alert">Signed out locally. Server revocation could not be confirmed.</p>}
         {registerMode && <fieldset><legend>Account type</legend><div className="flex flex-wrap gap-4">
-          {['Candidate','Employer'].map(role=><label key={role}><input type="radio" name="role" value={role} defaultChecked={role==='Candidate'}/> {role}</label>)}
+          {['Candidate','Employer'].map(role=><label key={role}><input type="radio" name="role" value={role} defaultChecked={role===(state?.role==='Employer'?'Employer':'Candidate')}/> {role}</label>)}
         </div></fieldset>}
         <label>Email<input name="email" type="email" autoComplete="username" required maxLength={256}/></label>
         <label>Password<input name="password" type="password" autoComplete={registerMode?'new-password':'current-password'} required maxLength={256} minLength={registerMode?8:1}/></label>
