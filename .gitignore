@@ -1,0 +1,11 @@
+my-project/
+my-project.zip
+node_modules/
+bin/
+obj/
+.env
+.env.*
+!.env.example
+uploads/
+.vs/
+dist/
