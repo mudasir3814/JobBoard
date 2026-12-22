@@ -3,6 +3,9 @@ namespace JobBoard.Api.Services;
 public static class Availability
 {
     private static readonly TimeZoneInfo Karachi = TimeZoneInfo.FindSystemTimeZoneById("Asia/Karachi");
+    public static DateTimeOffset Midnight(DateOnly date) =>
+        TimeZoneInfo.ConvertTimeToUtc(date.ToDateTime(TimeOnly.MinValue),Karachi);
+
     public static DateOnly Today(DateTimeOffset now) =>
         DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now,Karachi).DateTime);
 

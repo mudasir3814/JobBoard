@@ -22,6 +22,7 @@ builder.Services.AddIdentityCore<ApplicationUser>(o =>
 }).AddRoles<IdentityRole<Guid>>().AddEntityFrameworkStores<JobBoardContext>().AddSignInManager();
 builder.Services.ConfigureSessions(builder.Configuration);
 builder.Services.AddScoped<Accounts>();
+builder.Services.AddScoped<JobBoard.Api.Interfaces.IJobDiscoveryService, JobDiscovery>();
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IJobManagementService, JobManagement>();
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IProfilesService, Profiles>();
 builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
@@ -72,6 +73,11 @@ if (args.Contains("--seed-development"))
     if (!app.Environment.IsDevelopment() || !app.Configuration.GetValue<bool>("Seed:Enabled"))
         throw new InvalidOperationException("Explicit Development opt-in required.");
     await IdentitySeed.InitializeAsync(app.Services, true, app.Environment);
+    if (args.Contains("--seed-discovery"))
+    {
+        await using var seedScope = app.Services.CreateAsyncScope();
+        await DiscoverySeed.Initialize(seedScope.ServiceProvider,app.Environment);
+    }
     return;
 }
 if (app.Environment.IsProduction()) app.UseMiddleware<SecurityHeaders>();
