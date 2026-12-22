@@ -43,6 +43,7 @@ export function Home({check}) {
 }
 
 export function JobDetail() {
+  const {user}=useAuthentication()
   const {id}=useParams()
   const {state}=useLocation()
   const result=useJobDiscovery('/jobs/'+encodeURIComponent(id))
@@ -56,7 +57,7 @@ export function JobDetail() {
       <p>Posted {date.format(new Date(job.postedAt))} · Deadline {date.format(new Date(job.deadlineDate))} (Pakistan Standard Time)</p>
       <h2>About this role</h2><p className="whitespace-pre-wrap leading-7">{job.description}</p>
       <h2>Required skills</h2><ul className="flex flex-wrap gap-2">{job.requiredSkills.map((skill,i)=><li key={i} className="chip">{skill}</li>)}</ul>
-      <p className="rounded-xl p-4 bg-teal-50">Applications through Job Board are not available yet.</p>
+      {(!user || user.role==='Candidate') && <Link className="action" to={'/candidate/apply/'+job.id}>{user?'Apply now':'Sign in to apply'}</Link>}
     </article>}
   </div>
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router'
-import { BriefcaseBusiness, LogOut, LayoutDashboard, PencilLine } from 'lucide-react'
+import { FileText, BriefcaseBusiness, LogOut, LayoutDashboard, PencilLine } from 'lucide-react'
 import { current, logout } from '../services/authentication'
 import { useAuthentication, home, editor } from '../hooks/useAuthentication'
 import { Brand } from '../components/Brand'
@@ -41,6 +41,7 @@ export function ProtectedRoute({role}) {
         <Link to={home(role)}><LayoutDashboard/>Dashboard</Link>
         {editor(role) && <Link to={editor(role)}><PencilLine/>{role==='Candidate'?'My profile':'Company profile'}</Link>}
         {role==='Employer' && <Link to="/employer/jobs"><BriefcaseBusiness/>Manage jobs</Link>}
+        {role==='Candidate' && <Link to="/candidate/applications"><FileText/>My applications</Link>}
       </nav>
       <main className="space-y-5 min-w-0">{location.state?.denied && <p role="alert">That page is restricted to another role.</p>}<Outlet/></main>
     </div>
