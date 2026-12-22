@@ -1,3 +1,6 @@
+import { CandidateProfile } from '../pages/CandidateProfile'
+import { CompanyProfile } from '../pages/CompanyProfile'
+import { Dashboard } from './profiles'
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router'
 import { AuthProvider } from '../auth/AuthContext'
 import { home, useAuthentication } from '../hooks/useAuthentication'
@@ -14,7 +17,9 @@ function BoardRoutes({check}) {
     <Route path="/register" element={<Access registerMode/>}/>
     {['Candidate','Employer','Administrator'].map(role =>
       <Route key={role} path={home(role)} element={<ProtectedRoute key={location.key} role={role}/>}>
-        <Route index element={<section className="panel"><h1>{role} workspace</h1><p>Signed in as {user?.email}</p></section>}/>
+        {role==="Candidate" && <Route path="profile" element={<CandidateProfile/>}/>}
+        {role==="Employer" && <Route path="company" element={<CompanyProfile/>}/>}
+        <Route index element={role!=="Administrator"?<Dashboard role={role}/>:<section className="panel"><h1>{role} workspace</h1><p>Signed in as {user?.email}</p></section>}/>
       </Route>)}
     <Route path="*" element={<Navigate replace to="/"/>}/>
   </Routes>

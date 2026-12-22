@@ -1,4 +1,5 @@
 using JobBoard.Api.Services;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 
 namespace JobBoard.Api.Data;
@@ -41,10 +42,22 @@ public static class IdentitySeed
             if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
                 throw new InvalidOperationException("Development credentials required.");
             var existing = await users.FindByEmailAsync(email);
+            Guid id;
             if (existing is null)
-                await services.GetRequiredService<Accounts>().CreateAsync(new(email, password, name));
-            else if (!await users.IsInRoleAsync(existing, name))
-                throw new InvalidOperationException("Seed role mismatch. No role changes permitted.");
+                id = (await services.GetRequiredService<Accounts>().CreateAsync(new(email,password,name))).Id;
+            else
+            {
+                if (existing.State != "Active" || !await users.IsInRoleAsync(existing,name) ||
+                    !await users.CheckPasswordAsync(existing,password))
+                    throw new InvalidOperationException("Seed mismatch. Existing accounts cannot be reassigned.");
+                id = existing.Id;
+            }
+            if (name == "Employer" && !await db.Companies.AnyAsync(x => x.UserId == id))
+            {
+                db.Companies.Add(new() { UserId=id, Name="Example Studio",
+                    Description="Synthetic development company", Location="Test City" });
+                await db.SaveChangesAsync();
+            }
         }
     }
 }

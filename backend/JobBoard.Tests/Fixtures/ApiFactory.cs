@@ -16,6 +16,7 @@ public sealed class ApiFactory(string environment = "Testing", bool ready = true
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment(environment);
+        builder.UseSetting("Fixture:DisableCleanup","true");
         builder.UseSetting("Jwt:SigningKey", Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)));
         builder.UseSetting("Jwt:Issuer", "test");
         builder.UseSetting("Jwt:Audience", "test-ui");
@@ -46,7 +47,11 @@ public sealed class ApiFactory(string environment = "Testing", bool ready = true
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
-        if (disposing && Storage.Exists) Storage.Delete(false);
+        if (disposing && Storage.Exists)
+        {
+            foreach (var file in Storage.GetFiles()) file.Delete();
+            Storage.Delete(false);
+        }
     }
 
     private sealed class FixtureClock : TimeProvider

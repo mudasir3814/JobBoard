@@ -1,6 +1,6 @@
 # Job Board
 
-M1 of the Web Engineering semester project provides a responsive shell, ASP.NET Core readiness API and PostgreSQL schema. The public homepage and account workflows belong to later milestones.
+M2 adds accounts, protected workspaces and profiles to the responsive shell, ASP.NET Core API and PostgreSQL schema. Public job discovery belongs to a later milestone.
 
 ## Prerequisites
 
@@ -12,6 +12,7 @@ Review local scripts first. If script execution is blocked, use `Set-ExecutionPo
 
 ```powershell
 if (!(Test-Path .env)) { ./scripts/Initialize-Local.ps1 }
+./scripts/Initialize-Accounts.ps1
 . ./scripts/Use-Local.ps1
 dotnet --version
 node -v
@@ -47,6 +48,24 @@ npm.cmd --prefix frontend run test -- --run
 
 Use [the model and ERD](specs/001-job-board/data-model.md) for Identity, account-erasure exceptions, salary checks, restricted relationships, unique pairs and indexes. Inspect migration SQL before schema changes. Never supply production targets. Use locked restores for normal work.
 
+## Development accounts
+
+After the migration, use the configured Development terminal. The initializer creates a random signing key and three synthetic logins under %LOCALAPPDATA%/JobBoard/accounts.json once. Keep that file private to the Windows user. Customize the Email and Password entries before first provisioning if needed. Never share it, log it or use production credentials. The local helper loads the settings into the current process. To provision accounts run
+
+```powershell
+. ./scripts/Use-Local.ps1
+$env:Seed__Enabled = 'true'
+try {
+  dotnet run --project backend/JobBoard.Api --no-launch-profile -- --seed-development
+} finally { $env:Seed__Enabled = 'false' }
+```
+
+Use a private editor to read the Candidate, Employer or Administrator entry and sign in at /login. Re-running checks existing roles and passwords without replacing them. Only this explicitly enabled local command provisions the administrator. A new Candidate starts with an empty profile. The demo Employer has a synthetic company. Ordinary employer registration starts without one.
+
+Identity checks passwords with lockout. The 15-minute HS256 bearer token lives in React memory. Reload requires login. Sign-out invalidates all sessions through the account session version. Each protected call checks the current account, role and session version. Outside local setup configure Jwt__SigningKey (random base64, at least 32 decoded bytes), Jwt__Issuer, Jwt__Audience and Storage__Root through private server configuration. Use a dedicated, non-executable directory outside the checkout accessible only to the API identity. Local storage defaults to %LOCALAPPDATA%/JobBoard/files. Never share storage between databases. PdfPig and SkiaSharp parse uploads. The removal queue retries after replacements, on startup and every ten minutes. Unreferenced files have a one-hour grace period.
+
+See [G2 verification](docs/verification/M2.md), [authentication](docs/verification/US1.md), [profile checks](docs/verification/US2.md) and [profile repair](docs/profile-repair.md).
+
 ## Run locally
 
 Terminal 1, including subsequent restarts after setup:
@@ -65,7 +84,7 @@ Terminal 2:
 npm.cmd --prefix frontend run dev -- --host localhost --port 5173 --strictPort
 ```
 
-Open [the shell](https://localhost:5173), [Swagger](https://localhost:7043/swagger/index.html) or [readiness](https://localhost:7043/health/ready). Development Swagger lists only the infrastructure operation. No business endpoints are active. Vite uses the ignored localhost key. Only the public API base is passed through VITE_ settings. For production use a same-origin HTTPS host, build without the development VITE_API_BASE_URL and configure the host to send the headers in frontend/public/_headers.
+Open [the shell](https://localhost:5173), [Swagger](https://localhost:7043/swagger/index.html) or [readiness](https://localhost:7043/health/ready). Development Swagger exposes readiness and the [M2 account and profile API](specs/001-job-board/contracts/api.md). Vite uses the ignored localhost key. Only the public API base is passed through VITE_ settings. For production use a same-origin HTTPS host, build without the development VITE_API_BASE_URL and configure the host to send the headers in frontend/public/_headers.
 
 ## Manual checks and shutdown
 

@@ -1,3 +1,4 @@
+using JobBoard.Api.FileStorage;
 using JobBoard.Api.Authorization;
 using JobBoard.Api.Services;
 using JobBoard.Api.Entities;
@@ -21,6 +22,11 @@ builder.Services.AddIdentityCore<ApplicationUser>(o =>
 }).AddRoles<IdentityRole<Guid>>().AddEntityFrameworkStores<JobBoardContext>().AddSignInManager();
 builder.Services.ConfigureSessions(builder.Configuration);
 builder.Services.AddScoped<Accounts>();
+builder.Services.AddScoped<JobBoard.Api.Interfaces.IProfilesService, Profiles>();
+builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
+builder.Services.AddScoped<Cleanup>();
+if (!builder.Environment.IsEnvironment("Testing") && !builder.Configuration.GetValue<bool>("Fixture:DisableCleanup"))
+    builder.Services.AddHostedService<CleanupWorker>();
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IAuthenticationService>(s => s.GetRequiredService<Accounts>());
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
     policy.WithOrigins(settings.Origin)
@@ -73,6 +79,15 @@ app.UseMiddleware<ProblemMiddleware>();
 app.UseRouting();
 app.UseCors();
 app.UseRateLimiter();
+if (app.Environment.IsEnvironment("Testing"))
+{
+    app.Use(async (http,next) =>
+    {
+        if (http.Request.Path.StartsWithSegments("/api/v1"))
+            await LocalDatabase.VerifyAsync(http.RequestServices.GetRequiredService<JobBoardContext>(), "Testing");
+        await next();
+    });
+}
 app.UseAuthentication();
 app.UseAuthorization();
 if (app.Environment.IsDevelopment())

@@ -54,10 +54,12 @@ public static class ActiveAccount
     {
         var principal = context.Principal!;
         string? Value(string name) => principal.FindFirst(name)?.Value;
-        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var now = context.HttpContext.RequestServices.GetRequiredService<TimeProvider>()
+            .GetUtcNow().ToUnixTimeSeconds();
         if (!Guid.TryParse(Value("sub"), out var id) || !Guid.TryParse(Value("jti"), out _) ||
             !long.TryParse(Value("sessionVersion"), out var version) ||
             !long.TryParse(Value("iat"), out var issued) || !long.TryParse(Value("exp"), out var expiry) ||
+            (Value("nbf") is string start && (!long.TryParse(start, out var before) || before > now)) ||
             issued > now || issued <= now - 900 || expiry != issued + 900 ||
             principal.FindAll("role").Count() != 1)
         {

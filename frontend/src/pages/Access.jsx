@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import { Brand } from '../components/Brand'
@@ -11,8 +11,14 @@ export function Access({registerMode}) {
   const {state} = useLocation()
   const navigate = useNavigate()
   const [error, setError] = useState('')
+  const alert = useRef(null)
+  useEffect(()=>{if (error) alert.current?.focus()},[error])
   const [busy, setBusy] = useState(false)
-  if (user) return <Navigate replace to={home(user.role)}/>
+  if (user) {
+    const allowed = state?.from && [home(user.role),editor(user.role)].includes(state.from)
+    return <Navigate replace to={allowed ? state.from : home(user.role)}
+      state={{denied:!!state?.from && !allowed}}/>
+  }
   const title = registerMode ? 'Create account' : 'Sign in'
   async function submit(event) {
     event.preventDefault()
@@ -26,9 +32,6 @@ export function Access({registerMode}) {
       } else {
         const {data} = await login(api,input)
         setSession(data)
-        const role = data.user.role
-        const allowed = state?.from && [home(role),editor(role)].includes(state.from)
-        navigate(allowed ? state.from : home(role),{replace:true,state:{denied:!!state?.from && !allowed}})
       }
     } catch (e) {
       setError(e.problem?.title || 'Connection failed. Please try again.')
@@ -52,7 +55,7 @@ export function Access({registerMode}) {
         <label>Email<input name="email" type="email" autoComplete="username" required maxLength={256}/></label>
         <label>Password<input name="password" type="password" autoComplete={registerMode?'new-password':'current-password'} required maxLength={256} minLength={registerMode?8:1}/></label>
         {registerMode && <p className="text-sm">Use 8 or more characters with uppercase, lowercase, a number and a symbol.</p>}
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert" tabIndex={-1} ref={alert}>{error}</p>}
         <button className="refresh" disabled={busy}>{busy?'Please wait…':title}<ArrowRight size={17}/></button>
         <Link to={registerMode?'/login':'/register'}>{registerMode?'Sign in':'Create account'}</Link>
       </form>
