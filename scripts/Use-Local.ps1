@@ -27,3 +27,16 @@ $env:ASPNETCORE_ENVIRONMENT = 'Development'
 $env:Cors__AllowedOrigins__0 = 'https://localhost:5173'
 $env:VITE_API_BASE_URL = 'https://localhost:7043/api/v1'
 Remove-Variable settings,password,connection,line
+$env:Storage__Root = Join-Path $env:LOCALAPPDATA 'JobBoard/files'
+$accountPath = Join-Path $env:LOCALAPPDATA 'JobBoard/accounts.json'
+if (Test-Path $accountPath) {
+    $localAccounts = Get-Content -Raw $accountPath | ConvertFrom-Json
+    $env:Jwt__SigningKey = $localAccounts.Key
+    $env:Jwt__Issuer = 'jobboard-local'
+    $env:Jwt__Audience = 'jobboard-browser'
+    foreach ($role in 'Candidate','Employer','Administrator') {
+        [Environment]::SetEnvironmentVariable("Seed__${role}__Email",$localAccounts.$role.Email)
+        [Environment]::SetEnvironmentVariable("Seed__${role}__Password",$localAccounts.$role.Password)
+    }
+    Remove-Variable localAccounts
+}

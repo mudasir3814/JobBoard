@@ -16,6 +16,9 @@ public sealed class ApiFactory(string environment = "Testing", bool ready = true
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment(environment);
+        builder.UseSetting("Jwt:SigningKey", Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)));
+        builder.UseSetting("Jwt:Issuer", "test");
+        builder.UseSetting("Jwt:Audience", "test-ui");
         builder.UseSetting("ConnectionStrings:JobBoard", TestDatabaseGuard.Connection);
         builder.UseSetting("Cors:AllowedOrigins:0", "https://localhost:5173");
         builder.UseSetting("Storage:Root", Storage.FullName);
@@ -48,7 +51,7 @@ public sealed class ApiFactory(string environment = "Testing", bool ready = true
 
     private sealed class FixtureClock : TimeProvider
     {
-        public override DateTimeOffset GetUtcNow() => DateTimeOffset.UnixEpoch;
+        public override DateTimeOffset GetUtcNow() => DateTimeOffset.UtcNow;
     }
 
     private sealed class Unavailable : IReadiness

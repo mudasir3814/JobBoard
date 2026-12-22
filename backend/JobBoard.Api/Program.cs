@@ -1,3 +1,7 @@
+using JobBoard.Api.Authorization;
+using JobBoard.Api.Services;
+using JobBoard.Api.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
@@ -10,6 +14,14 @@ var builder = WebApplication.CreateBuilder(args);
 var settings = PlatformOptions.Read(builder.Configuration);
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddDbContext<JobBoardContext>(options => options.UseNpgsql(settings.Database));
+builder.Services.AddIdentityCore<ApplicationUser>(o =>
+{
+    o.User.RequireUniqueEmail = true;
+    o.Password.RequiredLength = 8;
+}).AddRoles<IdentityRole<Guid>>().AddEntityFrameworkStores<JobBoardContext>().AddSignInManager();
+builder.Services.ConfigureSessions(builder.Configuration);
+builder.Services.AddScoped<Accounts>();
+builder.Services.AddScoped<JobBoard.Api.Interfaces.IAuthenticationService>(s => s.GetRequiredService<Accounts>());
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
     policy.WithOrigins(settings.Origin)
         .WithMethods("GET", "POST", "PUT", "PATCH", "DELETE")
@@ -48,12 +60,21 @@ if (args.Contains("--migrate-local"))
     Console.WriteLine("Verified jobboard_dev: " + string.Join(", ", await db.Database.GetAppliedMigrationsAsync()));
     return;
 }
+if (args.Contains("--seed-development"))
+{
+    if (!app.Environment.IsDevelopment() || !app.Configuration.GetValue<bool>("Seed:Enabled"))
+        throw new InvalidOperationException("Explicit Development opt-in required.");
+    await IdentitySeed.InitializeAsync(app.Services, true, app.Environment);
+    return;
+}
 if (app.Environment.IsProduction()) app.UseMiddleware<SecurityHeaders>();
 app.UseHttpsRedirection();
 app.UseMiddleware<ProblemMiddleware>();
 app.UseRouting();
 app.UseCors();
 app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

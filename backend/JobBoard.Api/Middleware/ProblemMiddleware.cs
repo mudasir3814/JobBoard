@@ -18,6 +18,10 @@ public sealed class ProblemMiddleware(RequestDelegate next, ILogger<ProblemMiddl
         var started = System.Diagnostics.Stopwatch.GetTimestamp();
         try { await next(http); }
         catch (OperationCanceledException) when (http.RequestAborted.IsCancellationRequested) { throw; }
+        catch (Services.BoardError error) when (!http.Response.HasStarted)
+        {
+            await Results.Problem(Problem(http, error.Status, error.Code, error.Message)).ExecuteAsync(http);
+        }
         catch (Exception error) when (!http.Response.HasStarted)
         {
             logger.LogError("Request {TraceId} failed with {Kind}", http.TraceIdentifier, error.GetType().Name);
