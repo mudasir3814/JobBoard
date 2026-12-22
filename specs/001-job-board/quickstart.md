@@ -22,18 +22,18 @@ npm.cmd --prefix frontend ci
 
 Use the Compose sequence below. No application role may administer the cluster.
 
-Set local configuration in the API terminal. Angle brackets denote values supplied privately through environment or .NET user secrets. Never commit populated values. Only public configuration may have a VITE_ prefix.
+For M1 follow the [root README](../../README.md) in Windows PowerShell. Initialize .env once with scripts/Initialize-Local.ps1 and dot-source scripts/Use-Local.ps1 in each terminal. The scripts select project jobboard-m1, loopback 127.0.0.1:5432 and restricted roles jb_dev and jb_test. Keep generated credentials private. The settings below describe the full planned system. JWT, uploads and authenticated seed options are deferred until M2. Set local configuration in the API terminal. Angle brackets denote values supplied privately through environment or .NET user secrets. Never commit populated values. Only public configuration may have a VITE_ prefix.
 
 ```text
 ASPNETCORE_ENVIRONMENT=Development
 POSTGRES_USER=<local bootstrap role>
 POSTGRES_PASSWORD=<private bootstrap password>
-DEV_DB_USER=<dev role>
+DEV_DB_USER=jb_dev
 DEV_DB_PASSWORD=<local secret>
-TEST_DB_USER=<test role>
+TEST_DB_USER=jb_test
 TEST_DB_PASSWORD=<test secret>
-ConnectionStrings__JobBoard=Host=localhost;Port=5432;Database=jobboard_dev;Username=<dev role>;Password=<local secret>
-ConnectionStrings__Test=Host=localhost;Port=5432;Database=jobboard_test;Username=<test role>;Password=<test secret>
+ConnectionStrings__JobBoard=Host=127.0.0.1;Port=5432;Database=jobboard_dev;Username=jb_dev;Password=<local secret>
+ConnectionStrings__Test=Host=127.0.0.1;Port=5432;Database=jobboard_test;Username=jb_test;Password=<test secret>
 Jwt__Issuer=https://localhost:7043
 Jwt__Audience=jobboard-client
 Jwt__SigningKey=<random signing secret>
@@ -65,6 +65,7 @@ $probe = "jobboard-probe-" + [guid]::NewGuid().ToString("N")
 $env:POSTGRES_PORT = "55432" # verify free first
 docker compose -p $probe up -d --wait db
 docker compose -p $probe ps
+./scripts/Check-Database.ps1 -Project $probe
 # Verify isolated databases and grants before stopping the probe.
 docker compose -p $probe stop db
 $env:POSTGRES_PORT = "5432"
@@ -80,10 +81,13 @@ During implementation only, the schema owner creates a named migration after a r
 
 Before migration or test writes, use a shared fail-closed preflight. Resolve the actual endpoint, database and role from the effective connection and query current_database(), current_user and server port. Require the approved local Compose endpoint, matching role and exact database. For tests also require Testing environment, jobboard_test, the dedicated test role, the test-only marker and a distinct development target. Reject missing settings, production or development targets, and overrides before any test migration, seed or cleanup. Run the check on the same connection used for changes. Verify rejection via read-only probes and substitutes before positive tests. Never fall back to the development connection.
 
-The following EF command targets verified development only. For test migrations use the guarded fixture from T025 with ConnectionStrings__Test, then reuse it in WebApplicationFactory. Record separate results and a no-op repeat for each.
+The following local migration mode targets verified development only. For test migrations use the guarded fixture from T025 with ConnectionStrings__Test, then reuse it in WebApplicationFactory. Record separate results and a no-op repeat for each.
 
 ```powershell
-dotnet ef database update --project backend/JobBoard.Api
+./scripts/Check-Database.ps1
+dotnet test backend/JobBoard.slnx --filter FullyQualifiedName~TargetTests
+dotnet run --project backend/JobBoard.Api --no-launch-profile -- --migrate-local
+dotnet test backend/JobBoard.slnx --filter FullyQualifiedName~MigrationTests
 dotnet run --project backend/JobBoard.Api --no-launch-profile -- --urls https://localhost:7043
 ```
 
