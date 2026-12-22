@@ -15,7 +15,10 @@ export function Access({registerMode}) {
   useEffect(()=>{if (error) alert.current?.focus()},[error])
   const [busy, setBusy] = useState(false)
   if (user) {
-    const allowed = state?.from && [home(user.role),editor(user.role)].includes(state.from)
+    const from = state?.from
+    const management = user.role === 'Employer' &&
+      /^\/employer\/jobs(?:\/new|\/[0-9a-f-]{36}\/edit)?$/i.test(from)
+    const allowed = from && (management || [home(user.role),editor(user.role)].includes(from))
     return <Navigate replace to={allowed ? state.from : home(user.role)}
       state={{denied:!!state?.from && !allowed}}/>
   }

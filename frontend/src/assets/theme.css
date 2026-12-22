@@ -36,3 +36,14 @@ h2 { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:660
 .rail a { display:flex; gap:8px; align-items:center }
 .rail a:hover { text-decoration:underline }
 .rail svg { width:18px }
+.listing-form select { display:block; margin-top:6px; padding:10px; border:1px solid #738889; border-radius:8px; width:100%; background:white }
+.listing-form > div { min-width:0 }
+.listing-form .wide { grid-column:1/-1 }
+.listing-form [aria-invalid=true] { border-color:#932717 }
+.posting span { display:inline-flex; align-items:center; gap:6px }
+.posting svg { width:16px; color:#09675f }
+.posting button { cursor:pointer }
+.posting button:hover,.posting a:hover { text-decoration:underline }
+.job-dialog { margin:auto; width:min(420px,90%); color:#133744 }
+.job-dialog::backdrop { background:#133744a6 }
+@media (min-width:900px) { .listing-form { grid-template-columns:repeat(2,minmax(0,1fr)) } }
