@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Activity, ArrowUpRight, CheckCircle2, CircleAlert, Inbox, Layers, RefreshCw, Server } from 'lucide-react'
 import { Brand } from '../components/Brand'
 
-function Skyline() {
+export function Skyline() {
   return <svg viewBox="0 0 420 250" aria-hidden="true" className="skyline">
     <defs>
       <pattern id="windows" width="15" height="16" patternUnits="userSpaceOnUse">
@@ -55,7 +55,7 @@ export function ServiceStatus({ check }) {
   </section>
 }
 
-export function AppLayout({ check }) {
+export function AppLayout({ check, access }) {
   return <>
     <a className="sr-only focus:not-sr-only" href="#main">Skip to content</a>
     <header className="bg-white border-b border-slate-200">
@@ -63,7 +63,7 @@ export function AppLayout({ check }) {
         <Brand/>
         <nav aria-label="Workspace"><a href="#connection" className="flex items-center gap-2 text-sm font-semibold">
           <Activity size={18} aria-hidden="true"/> Service status <ArrowUpRight size={15} aria-hidden="true"/>
-        </a></nav>
+        </a></nav>{access}
       </div>
     </header>
     <main id="main" className="wrap">

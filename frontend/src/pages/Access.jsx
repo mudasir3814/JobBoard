@@ -1,0 +1,61 @@
+import { useState } from 'react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import { ArrowRight } from 'lucide-react'
+import { Brand } from '../components/Brand'
+import { Skyline } from '../layouts/AppLayout'
+import { useAuthentication, home, editor } from '../hooks/useAuthentication'
+import { login, register } from '../services/authentication'
+
+export function Access({registerMode}) {
+  const {user, api, setSession} = useAuthentication()
+  const {state} = useLocation()
+  const navigate = useNavigate()
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  if (user) return <Navigate replace to={home(user.role)}/>
+  const title = registerMode ? 'Create account' : 'Sign in'
+  async function submit(event) {
+    event.preventDefault()
+    const input = Object.fromEntries(new FormData(event.currentTarget))
+    setError('')
+    setBusy(true)
+    try {
+      if (registerMode) {
+        await register(api,input)
+        navigate('/login',{state:{created:true}})
+      } else {
+        const {data} = await login(api,input)
+        setSession(data)
+        const role = data.user.role
+        const allowed = state?.from && [home(role),editor(role)].includes(state.from)
+        navigate(allowed ? state.from : home(role),{replace:true,state:{denied:!!state?.from && !allowed}})
+      }
+    } catch (e) {
+      setError(e.problem?.title || 'Connection failed. Please try again.')
+    } finally { setBusy(false) }
+  }
+  return <main className="wrap py-8">
+    <Link to="/"><Brand/></Link>
+    <div className="hero grid gap-8 md:grid-cols-2 items-start">
+      <div><p className="font-semibold text-teal-900">Job Board / Accounts</p>
+        <p className="text-4xl font-bold tracking-tight my-4">{registerMode?'Find your place.':'Welcome back.'}</p>
+        <p>One workspace for your professional profile.</p>
+        <div className="hidden lg:block"><Skyline/></div>
+      </div>
+      <form className="panel board-form relative" onSubmit={submit}>
+        <h1>{title}</h1>
+        {state?.created && <p role="status">Account created. Sign in to continue.</p>}
+        {state?.failed && <p role="alert">Signed out locally. Server revocation could not be confirmed.</p>}
+        {registerMode && <fieldset><legend>Account type</legend><div className="flex flex-wrap gap-4">
+          {['Candidate','Employer'].map(role=><label key={role}><input type="radio" name="role" value={role} defaultChecked={role==='Candidate'}/> {role}</label>)}
+        </div></fieldset>}
+        <label>Email<input name="email" type="email" autoComplete="username" required maxLength={256}/></label>
+        <label>Password<input name="password" type="password" autoComplete={registerMode?'new-password':'current-password'} required maxLength={256} minLength={registerMode?8:1}/></label>
+        {registerMode && <p className="text-sm">Use 8 or more characters with uppercase, lowercase, a number and a symbol.</p>}
+        {error && <p role="alert">{error}</p>}
+        <button className="refresh" disabled={busy}>{busy?'Please wait…':title}<ArrowRight size={17}/></button>
+        <Link to={registerMode?'/login':'/register'}>{registerMode?'Sign in':'Create account'}</Link>
+      </form>
+    </div>
+  </main>
+}

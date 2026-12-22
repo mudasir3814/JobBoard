@@ -20,3 +20,19 @@ h2 { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:660
   .hero { padding-bottom:0 }
   .skyline { position:relative; width:min(320px,90%); right:0; margin-left:auto }
 }
+.panel h1 { font-size:clamp(28px,4vw,42px); overflow-wrap:anywhere }
+.panel { min-width:0; overflow-wrap:anywhere }
+.hero:has(form) { padding-bottom:32px }
+.hero:has(form) .skyline { left:0 }
+.board-form { display:grid; gap:16px; grid-template-columns:minmax(0,1fr) }
+.board-form label, legend { font-weight:600 }
+.board-form :is(input:not([type=radio]),textarea) { display:block; width:100%; margin-top:6px; padding:10px; border:1px solid #738889; border-radius:8px; font-weight:400 }
+.board-form input::file-selector-button { cursor:pointer; font-weight:600; margin-right:12px; color:#065748 }
+.board-form a { text-decoration:underline; color:#065748 }
+.board-form .refresh { margin:0; justify-content:center }
+[role=alert] { color:#932717; background:#ffefeb; border-radius:8px; padding:12px }
+.rail { align-self:start; background:#133744; color:white; border-radius:16px; padding:20px; display:flex; flex-wrap:wrap; gap:18px }
+.rail strong { width:100%; color:#8ce1cd }
+.rail a { display:flex; gap:8px; align-items:center }
+.rail a:hover { text-decoration:underline }
+.rail svg { width:18px }

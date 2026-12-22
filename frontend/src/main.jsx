@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
-import { AppLayout } from './layouts/AppLayout'
+import { BrowserRouter } from 'react-router'
+import { Application } from './routes/authentication'
 import { createApi } from './services/http'
 import './assets/theme.css'
 
@@ -9,4 +10,4 @@ async function check() {
   return result.data.ready === true
 }
 
-createRoot(document.getElementById('root')).render(<AppLayout check={check} />)
+createRoot(document.getElementById('root')).render(<BrowserRouter><Application check={check}/></BrowserRouter>)
