@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17@sha256:1b1eb5b6a5814539681da4115da7c68dba070af277f94e0a771b05d3b2ff4b3a
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      DEV_DB_USER: ${DEV_DB_USER:?required}
+      DEV_DB_PASSWORD: ${DEV_DB_PASSWORD:?required}
+      TEST_DB_USER: ${TEST_DB_USER:?required}
+      TEST_DB_PASSWORD: ${TEST_DB_PASSWORD:?required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sh:/docker-entrypoint-initdb.d/10-jobboard.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  pgdata:
