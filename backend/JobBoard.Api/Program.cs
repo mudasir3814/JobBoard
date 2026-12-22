@@ -22,6 +22,9 @@ builder.Services.AddIdentityCore<ApplicationUser>(o =>
 }).AddRoles<IdentityRole<Guid>>().AddEntityFrameworkStores<JobBoardContext>().AddSignInManager();
 builder.Services.ConfigureSessions(builder.Configuration);
 builder.Services.AddScoped<Accounts>();
+builder.Services.AddScoped<ResumeSnapshot>();
+builder.Services.AddScoped<Applications>();
+builder.Services.AddScoped<JobBoard.Api.Interfaces.IApplicationsService>(s=>s.GetRequiredService<Applications>());
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IJobDiscoveryService, JobDiscovery>();
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IJobManagementService, JobManagement>();
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IProfilesService, Profiles>();
