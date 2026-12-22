@@ -1,6 +1,6 @@
 # Job Board
 
-M2 adds accounts, protected workspaces and profiles to the responsive shell, ASP.NET Core API and PostgreSQL schema. Public job discovery belongs to a later milestone.
+M3 adds employer job management, categories, accounts, protected workspaces and profiles to the responsive shell, ASP.NET Core API and PostgreSQL schema. Public job discovery belongs to a later milestone.
 
 ## Prerequisites
 
@@ -66,6 +66,12 @@ Identity checks passwords with lockout. The 15-minute HS256 bearer token lives i
 
 See [G2 verification](docs/verification/M2.md), [authentication](docs/verification/US1.md), [profile checks](docs/verification/US2.md) and [profile repair](docs/profile-repair.md).
 
+## Employer job management
+
+Run the development provisioning command above once after updating to M3. It also adds six reference categories, skips existing normalized names and leaves existing postings intact. Restart any previously running API to load the new endpoints. No additional migration is required.
+
+Sign in as an Employer, complete the company name, description and location, then open Manage jobs at /employer/jobs. Use Create job to publish. Monthly salary is in PKR. A job expires at the start of the day after its deadline in Asia/Karachi. Closed and expired jobs stay in the list. Delete archives a posting and keeps existing application relationships. See [US3 walkthrough](docs/verification/US3.md) and [G3 results](docs/verification/M3.md).
+
 ## Run locally
 
 Terminal 1, including subsequent restarts after setup:
@@ -84,7 +90,7 @@ Terminal 2:
 npm.cmd --prefix frontend run dev -- --host localhost --port 5173 --strictPort
 ```
 
-Open [the shell](https://localhost:5173), [Swagger](https://localhost:7043/swagger/index.html) or [readiness](https://localhost:7043/health/ready). Development Swagger exposes readiness and the [M2 account and profile API](specs/001-job-board/contracts/api.md). Vite uses the ignored localhost key. Only the public API base is passed through VITE_ settings. For production use a same-origin HTTPS host, build without the development VITE_API_BASE_URL and configure the host to send the headers in frontend/public/_headers.
+Open [the shell](https://localhost:5173), [Swagger](https://localhost:7043/swagger/index.html) or [readiness](https://localhost:7043/health/ready). Development Swagger exposes readiness and the [account, profile and job management APIs](specs/001-job-board/contracts/api.md). Vite uses the ignored localhost key. Only the public API base is passed through VITE_ settings. For production use a same-origin HTTPS host, build without the development VITE_API_BASE_URL and configure the host to send the headers in frontend/public/_headers.
 
 ## Manual checks and shutdown
 
