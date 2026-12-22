@@ -16,6 +16,7 @@ public static class IdentitySeed
         {
             if (!env.IsDevelopment()) throw new InvalidOperationException("Local provisioning only.");
             await LocalDatabase.VerifyAsync(db, "Development");
+            await CategorySeed.Initialize(db);
         }
         var roles = services.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
         var users = services.GetRequiredService<UserManager<Entities.ApplicationUser>>();

@@ -10,6 +10,7 @@ namespace JobBoard.Api.Services;
 
 public sealed class BoardError(int status, string code, string message) : Exception(message)
 {
+    public Dictionary<string,string[]>? Errors { get; init; }
     public int Status { get; } = status;
     public string Code { get; } = code;
     public static BoardError InvalidSession() => new(401, "invalid_session", "Please sign in again.");

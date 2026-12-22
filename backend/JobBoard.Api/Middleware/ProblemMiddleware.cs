@@ -24,7 +24,9 @@ public sealed class ProblemMiddleware(RequestDelegate next, ILogger<ProblemMiddl
         }
         catch (Services.BoardError error) when (!http.Response.HasStarted)
         {
-            await Results.Problem(Problem(http, error.Status, error.Code, error.Message)).ExecuteAsync(http);
+            var problem = Problem(http, error.Status, error.Code, error.Message);
+            if (error.Errors != null) problem.Extensions["errors"] = error.Errors;
+            await Results.Problem(problem).ExecuteAsync(http);
         }
         catch (Exception error) when (!http.Response.HasStarted)
         {
