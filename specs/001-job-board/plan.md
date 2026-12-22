@@ -1,4 +1,4 @@
-﻿# Implementation Plan: Job Board
+# Implementation Plan: Job Board
 
 **Branch** 001-job-board | **Date** 2026-12-22 | **Spec** [Approved functional baseline](spec.md)
 
@@ -73,15 +73,21 @@ React layouts compose feature pages and shared controls. Route guards consume Au
 
 | Milestone | Depends on | Deliverable and exit evidence | Lead |
 |---|---|---|---|
-| M1 Foundation | Reviewed tasks | Tool pins, project skeletons, Identity schema, constraints, migrations, seed, configuration, test harness and smoke builds | Shared |
-| M2 Authentication and profiles | M1 | Sessions, role policies, both profiles and file boundary. Verify denied access and completeness | Mudasir Mujtaba Rana with Muhammed Shayan Waseem for resume uploads |
+| M1 Foundation | Reviewed tasks | Tool pins, project skeletons, Identity schema, constraints, migrations, non-login fixtures, Compose isolation, production headers, test harness and readiness checks | Shared |
+| M2 Authentication and profiles | M1 | Sessions, authenticated seed accounts, role policies, both profiles, file boundary and shared cleanup worker. Verify denied access and completeness | Mudasir Mujtaba Rana with Muhammed Shayan Waseem for resume uploads |
 | M3 Job management | M2 | Company-owned posting lifecycle, employer dashboard and counts. Verify ownership and expiry | Muhammed Ahmed Waheed Muraad |
-| M4 Discovery | M3 | Public listing interface, details, search, filtering, sorting and stable paging. Verify query results and timing | Muhammed Musaab Bin Ahmed |
+| M4 Discovery | M3 | Public listing interface, details, search, filtering, sorting and stable paging. Record discovery baseline per verification.md | Muhammed Musaab Bin Ahmed |
 | M5 Applications | M2, M3, M4 | Submission snapshots, review, decisions and withdrawal. Verify concurrent conflicts | Muhammed Shayan Waseem |
 | M6 Saves and administration | M4, M5 | Private saved jobs and moderation with suspension, reinstatement and erasure tests | Muhammed Shayan Waseem for saves and Mudasir Mujtaba Rana for administration |
-| M7 Integration and handoff | M1 through M6 | Browser matrix, full verification, UI refinement, README, contracts, decisions and presentation evidence | Shared |
+| M7 Integration and handoff | M1 through M6 | Matched baseline regression, browser matrix, full verification, UI refinement, README, contracts, decisions and presentation evidence | Shared |
 
 All four contributors own foundation, testing, integration and documentation together. Preserve truthful authorship in focused task-linked feature branch commits. Review staged paths for secrets, personal data and generated output. Exclude my-project/ and my-project.zip from all edits and tooling. Require readable code, updated README setup and execution steps, models and OpenAPI in the same change. Never close an implementation task with failed or unrun required checks.
+
+## Delivery boundaries
+
+Use [quickstart](quickstart.md) for ordered provisioning and G1. M1 adds only infrastructure readiness outside the 38 business operations. Use test-host-only fault fixtures and no business endpoints. Activate real development Identity provisioning only in M2. Use the M2 cleanup service again for M5 snapshots and M6 erasure. For anonymized records the field policy in data-model.md and AnonymousHistory in the HTTP contract override ordinary response shapes.
+
+Plan tests against the published contract first. Establish compile-time interfaces and test doubles before importing production types. Record expected failing assertions separately from successful execution. Apply [verification](verification.md) at every gate and see [remediation](remediation.md) for the review trail.
 
 ## Complexity Tracking
 

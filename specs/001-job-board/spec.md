@@ -1,4 +1,4 @@
-﻿# Feature Specification: Job Board
+# Feature Specification: Job Board
 
 **Feature Branch**: No branch created by Spec Kit
 **Created**: 2026-12-22
@@ -9,18 +9,18 @@
 
 ### Session 2026-12-22
 
-- Q: How are salaries compared? → A: Monthly PKR only, with nonnegative ordered bounds and inclusive overlap.
-- Q: When do postings expire? → A: At midnight following the deadline date in Pakistan Standard Time (Asia/Karachi), unless already unavailable.
-- Q: What must candidates provide? → A: Full name, professional headline, skills and profile resume. Education and experience are optional. A separate application resume is allowed.
-- Q: What must employers provide? → A: Company name, description and location. Website and logo are optional.
-- Q: What changes during employer suspension? → A: Hide jobs, block applications and protected actions, preserve read-only candidate history and restore only eligible jobs on reinstatement.
-- Q: Who can be moderated? → A: Administrators can suspend, reinstate or delete candidates and employers only. Administrator registration is private.
-- Q: Which uploads are accepted? → A: Server-validated PDF resumes up to 5 MB and PNG, JPG, JPEG or WebP logos up to 2 MB. Restrict resume access and preserve submitted versions subject to deletion and retention rules.
-- Q: How does discovery work? → A: Case-insensitive partial matches across title, company name and description, combined filters, newest first and 12 jobs per stable page by default.
-- Q: Which application changes are allowed? → A: Start Pending, switch between Pending and Shortlisted, and treat Hired, Rejected and Withdrawn as final. Only Pending can be withdrawn. No resubmission.
-- Q: What survives deletion? → A: Job removal preserves authorized read-only history. Account deletion immediately revokes access, removes personal data and private files and leaves anonymized history for the other party.
-- Q: How is performance evaluated? → A: Document local conditions and timing methods, seed at least 1,000 jobs and target usable pages within three seconds.
-- Q: What scope is fixed? → A: Retain all 34 proposal identifiers, the four assignments and existing exclusions.
+- Q: How are salaries compared? -> A: Monthly PKR only, with nonnegative ordered bounds and inclusive overlap.
+- Q: When do postings expire? -> A: At midnight following the deadline date in Pakistan Standard Time (Asia/Karachi), unless already unavailable.
+- Q: What must candidates provide? -> A: Full name, professional headline, skills and profile resume. Education and experience are optional. A separate application resume is allowed.
+- Q: What must employers provide? -> A: Company name, description and location. Website and logo are optional.
+- Q: What changes during employer suspension? -> A: Hide jobs, block applications and protected actions, preserve read-only candidate history and restore only eligible jobs on reinstatement.
+- Q: Who can be moderated? -> A: Administrators can suspend, reinstate or delete candidates and employers only. Administrator registration is private.
+- Q: Which uploads are accepted? -> A: Server-validated PDF resumes up to 5 MB and PNG, JPG, JPEG or WebP logos up to 2 MB. Restrict resume access and preserve submitted versions subject to deletion and retention rules.
+- Q: How does discovery work? -> A: Case-insensitive partial matches across title, company name and description, combined filters, newest first and 12 jobs per stable page by default.
+- Q: Which application changes are allowed? -> A: Start Pending, switch between Pending and Shortlisted, and treat Hired, Rejected and Withdrawn as final. Only Pending can be withdrawn. No resubmission.
+- Q: What survives deletion? -> A: Job removal preserves authorized read-only history. Account deletion immediately revokes access, removes personal data and private files and leaves anonymized history for the other party.
+- Q: How is performance evaluated? -> A: Document local conditions and timing methods, seed at least 1,000 jobs and target usable pages within three seconds.
+- Q: What scope is fixed? -> A: Retain all 34 proposal identifiers, the four assignments and existing exclusions.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -30,9 +30,9 @@ Employers publish opportunities, candidates discover and apply for jobs, and adm
 
 As a visitor, I want a personal account so I can use the tools for my role.
 
-**Why this priority** — All protected workflows depend on identity.
+**Why this priority** - All protected workflows depend on identity.
 
-**Independent Test** — Use two unused emails and an existing administrator.
+**Independent Test** - Use two unused emails and an existing administrator.
 
 **Acceptance Scenarios**
 
@@ -44,9 +44,9 @@ As a visitor, I want a personal account so I can use the tools for my role.
 
 As a candidate or employer, I want to maintain my details so the other party can evaluate fit.
 
-**Why this priority** — Profiles identify both parties.
+**Why this priority** - Profiles identify both parties.
 
-**Independent Test** — Use one account of each type with empty profiles and sample files.
+**Independent Test** - Use one account of each type with empty profiles and sample files.
 
 **Acceptance Scenarios**
 
@@ -57,9 +57,9 @@ As a candidate or employer, I want to maintain my details so the other party can
 
 As an employer, I want to publish openings and track interest so I can manage hiring.
 
-**Why this priority** — Listings supply the marketplace.
+**Why this priority** - Listings supply the marketplace.
 
-**Independent Test** — Use two employers, an existing company and a job with two applications.
+**Independent Test** - Use two employers, an existing company and a job with two applications.
 
 **Acceptance Scenarios**
 
@@ -72,9 +72,9 @@ As an employer, I want to publish openings and track interest so I can manage hi
 
 As a visitor, I want to narrow open jobs so I can find suitable work before registering.
 
-**Why this priority** — Discovery connects candidates to openings.
+**Why this priority** - Discovery connects candidates to openings.
 
-**Independent Test** — Use 25 open jobs with known salaries, dates and distinct matches plus closed and expired examples.
+**Independent Test** - Use 25 open jobs with known salaries, dates and distinct matches plus closed and expired examples.
 
 **Acceptance Scenarios**
 
@@ -90,9 +90,9 @@ As a visitor, I want to narrow open jobs so I can find suitable work before regi
 
 As a candidate, I want to submit my materials and follow the outcome so I can manage my job search.
 
-**Why this priority** — This is the primary candidate outcome.
+**Why this priority** - This is the primary candidate outcome.
 
-**Independent Test** — Use an active candidate, an open job, a pending application elsewhere and unavailable jobs.
+**Independent Test** - Use an active candidate, an open job, a pending application elsewhere and unavailable jobs.
 
 **Acceptance Scenarios**
 
@@ -106,9 +106,9 @@ As a candidate, I want to submit my materials and follow the outcome so I can ma
 
 As an employer, I want to assess applicants and communicate decisions through status changes.
 
-**Why this priority** — Candidates need reliable outcomes.
+**Why this priority** - Candidates need reliable outcomes.
 
-**Independent Test** — Use two employers with separate postings and synthetic applicant files.
+**Independent Test** - Use two employers with separate postings and synthetic applicant files.
 
 **Acceptance Scenarios**
 
@@ -121,9 +121,9 @@ As an employer, I want to assess applicants and communicate decisions through st
 
 As an administrator, I want to remove abuse so users can trust the board.
 
-**Why this priority** — Moderation limits harmful access and misleading listings.
+**Why this priority** - Moderation limits harmful access and misleading listings.
 
-**Independent Test** — Use a designated administrator, separate test accounts and sample listings in each state.
+**Independent Test** - Use a designated administrator, separate test accounts and sample listings in each state.
 
 **Acceptance Scenarios**
 
@@ -137,9 +137,9 @@ As an administrator, I want to remove abuse so users can trust the board.
 
 As a candidate, I want a private shortlist so I can revisit vacancies later.
 
-**Why this priority** — Saving adds convenience to an independently usable application flow.
+**Why this priority** - Saving adds convenience to an independently usable application flow.
 
-**Independent Test** — Use two candidates and three open jobs.
+**Independent Test** - Use two candidates and three open jobs.
 
 **Acceptance Scenarios**
 
@@ -161,9 +161,9 @@ As a candidate, I want a private shortlist so I can revisit vacancies later.
 - **EC-09** Delete or moderate a job with a pending application. Both parties see unavailable, read-only history and neither can change it.
 - **EC-10** Delete each ordinary role separately. Verify no identifying details or files remain accessible, owned postings are unavailable and the counterpart sees anonymized history.
 - **EC-11** Omit each mandatory company field in turn and verify publication fails. Repeat for each required candidate field at submission, including a missing profile resume even with a separate upload. Identify the missing field.
-- **EC-12** For PKR 50,000–80,000 per month, a filter starting at 80,000 matches and one starting at 80,001 does not. Accept zero and equal bounds. Reject negative or reversed ranges.
+- **EC-12** For PKR 50,000-80,000 per month, a filter starting at 80,000 matches and one starting at 80,001 does not. Accept zero and equal bounds. Reject negative or reversed ranges.
 - **EC-13** For an otherwise open job, accept an eligible submission just before midnight ending the deadline date in Karachi. Reject a different candidate at midnight and remove the job from active search.
-- **EC-14** Suspend an employer with open jobs. Verify listings disappear, direct submissions fail and candidates can read but cannot withdraw existing applications. Reinstate and verify only still-eligible jobs return. Include a job that expired during suspension.
+- **EC-14** Suspend an employer with open jobs. Verify listings disappear, direct submissions fail and candidates can read but cannot withdraw existing applications. Reinstate and verify only still-eligible jobs return. Use a previously writable Pending record and separate Shortlisted, Hired, Rejected and Withdrawn records. Restore only eligible actions after reinstatement. Include a job that expired during suspension.
 - **EC-15** For each allowed file type accept valid content at the size limit and reject one byte over, incorrect content and unsupported formats even when form checks are bypassed. Replace a profile resume and verify earlier submissions retain the selected version.
 - **EC-16** Withdraw a Pending application and reapply to the same open job. Reject the attempt and retain one Withdrawn record.
 
@@ -237,8 +237,8 @@ As a candidate, I want a private shortlist so I can revisit vacancies later.
 - **BR-03** A new application is Pending. Withdrawal records Withdrawn separately from employer decisions. Withdrawal never frees another submission for that job. Count distinct submissions, including withdrawals, separately from saves.
 - **BR-04** Employers may switch between Pending and Shortlisted. From either state they may choose Hired or Rejected. Hired, Rejected and Withdrawn are final. Reject further changes and preserve the displayed outcome.
 - **BR-05** On job deletion or moderation removal, mark the job unavailable and keep existing applications read-only for both parties while active and authorized. Block status changes and withdrawal even if still Pending.
-- **BR-06** Account deletion immediately revokes access, removes personal details and files, takes down owned postings and preserves only anonymized read-only history for the other party. This overrides ordinary history access. Exclude identifying free text, contact details and file links.
-- **BR-07** Display and filter salaries only in PKR per month. Require 0 ≤ minimum ≤ maximum on postings and filters. Ranges match when they share at least one amount.
+- **BR-06** Account deletion immediately revokes access, removes personal details and files, takes down owned postings and preserves only anonymized read-only history for the other party. This overrides ordinary history access. Show only an opaque history reference, original application date and status. Exclude original identifiers, identifying free text, contact details, profiles and file links.
+- **BR-07** Display and filter salaries only in PKR per month. Require 0 <= minimum salary <= maximum salary on postings and filters. Ranges match when they share at least one amount.
 - **BR-08** During employer suspension hide previously open jobs, block new applications and make candidate history read-only. On reinstatement restore only previously open jobs still eligible under BR-02. Never reopen closed, removed, deleted or expired postings.
 - **BR-09** Keep each submitted resume unchanged when the profile changes. Remove it when required by account deletion or applicable retention requirements.
 
@@ -272,12 +272,12 @@ The supplied semester project brief is the scope baseline. Each AC suffix identi
 
 | Proposal group | Requirements | Stories | Responsible contributor | Outcomes |
 | --- | --- | --- | --- | --- |
-| Authentication and profiles | FR-1.1–1.5 | 1, 2 | Mudasir Mujtaba Rana | SC-01, SC-04 |
-| Job management and employer dashboard | FR-2.1–2.5 | 3, 4 | Muhammed Ahmed Waheed Muraad | SC-02, SC-04 |
-| Search, filters, sorting, pagination and listings | FR-3.1–3.6 | 4 | Muhammed Musaab Bin Ahmed | SC-02, SC-05 |
-| Applications and resume uploads | FR-4.1–4.9 | 5, 6 | Muhammed Shayan Waseem | SC-01, SC-03, SC-04 |
-| Saved jobs | FR-5.1–5.4 | 8 | Muhammed Shayan Waseem | SC-03 |
-| Administration | FR-6.1–6.5 | 7 | Mudasir Mujtaba Rana | SC-04 |
+| Authentication and profiles | FR-1.1-1.5 | 1, 2 | Mudasir Mujtaba Rana | SC-01, SC-04 |
+| Job management and employer dashboard | FR-2.1-2.5 | 3, 4 | Muhammed Ahmed Waheed Muraad | SC-02, SC-04 |
+| Search, filters, sorting, pagination and listings | FR-3.1-3.6 | 4 | Muhammed Musaab Bin Ahmed | SC-02, SC-05 |
+| Applications and resume uploads | FR-4.1-4.9 | 5, 6 | Muhammed Shayan Waseem | SC-01, SC-03, SC-04 |
+| Saved jobs | FR-5.1-5.4 | 8 | Muhammed Shayan Waseem | SC-03 |
+| Administration | FR-6.1-6.5 | 7 | Mudasir Mujtaba Rana | SC-04 |
 
 The permissions table covers all 19 proposed screens. NFR-01 through NFR-09 cover the six quality areas across all stories.
 

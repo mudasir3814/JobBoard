@@ -1,8 +1,8 @@
-﻿# Specification Quality Checklist: Job Board
+# Specification Quality Checklist: Job Board
 
-**Purpose** — Validate completeness and quality before planning.
-**Created** — 2026-12-22
-**Feature** — [Job Board](../spec.md)
+**Purpose** - Validate completeness and quality before planning.
+**Created** - 2026-12-22
+**Feature** - [Job Board](../spec.md)
 
 ## Content Quality
 
@@ -31,15 +31,6 @@
 
 ## Notes
 
-Review result — 15 of 16 checks complete. The proposal identifiers and acceptance
-scenarios match one-to-one across all six groups. This review assesses the specification,
-not product behavior.
+**Current specification review — 16/16.** BR-07 matches EC-12 and the approved salary bounds. Profile requirements, deadlines, suspension and administrator restrictions were settled in the clarification session. The account erasure projection and independent suspension fixtures are documented. This is a document review only.
 
-The remaining item concerns “whether suspension also hides existing postings” and
-“whether administrators may moderate other administrator accounts” in Decisions to
-confirm during clarification. Also settle salary units, deadline zone and profile
-prerequisites, and confirm evaluation defaults. Resolve these in `$speckit-clarify`
-and update this checklist before `$speckit-plan`.
-
-BR-04 through BR-06 record the confirmed decisions. EC-08 through EC-10 verify their
-effects on FR-4.4, FR-4.7, FR-2.3, FR-6.4 and FR-6.2.
+**Historical review — 15/16 before clarification.** The original ambiguity item was closed by the approved decisions. This superseded count is retained for context only.
