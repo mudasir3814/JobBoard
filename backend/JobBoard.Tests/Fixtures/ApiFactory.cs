@@ -1,0 +1,58 @@
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+
+namespace JobBoard.Tests.Fixtures;
+
+public sealed class ApiFactory(string environment = "Testing", bool ready = true)
+    : WebApplicationFactory<Program>
+{
+    public DirectoryInfo Storage { get; } = Directory.CreateTempSubdirectory("jb-fixture-");
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseEnvironment(environment);
+        builder.UseSetting("ConnectionStrings:JobBoard", TestDatabaseGuard.Connection);
+        builder.UseSetting("Cors:AllowedOrigins:0", "https://localhost:5173");
+        builder.UseSetting("Storage:Root", Storage.FullName);
+        builder.ConfigureServices(services =>
+        {
+            services.Replace(ServiceDescriptor.Singleton<TimeProvider>(new FixtureClock()));
+            if (!ready) services.Replace(ServiceDescriptor.Singleton<IReadiness>(new Unavailable()));
+            if (environment == "Testing")
+            {
+                services.AddControllers().AddApplicationPart(typeof(FaultController).Assembly);
+                services.AddRateLimiter(o => o.AddFixedWindowLimiter("fixture", window =>
+                {
+                    window.Window = TimeSpan.FromMinutes(1);
+                    window.PermitLimit = 1;
+                }));
+            }
+        });
+    }
+
+    public HttpClient Client() => CreateClient(new WebApplicationFactoryClientOptions
+    {
+        BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false
+    });
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+        if (disposing && Storage.Exists) Storage.Delete(false);
+    }
+
+    private sealed class FixtureClock : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => DateTimeOffset.UnixEpoch;
+    }
+
+    private sealed class Unavailable : IReadiness
+    {
+        public Task<bool> CheckAsync(CancellationToken ct) => Task.FromResult(false);
+    }
+}
