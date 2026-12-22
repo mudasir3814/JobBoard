@@ -12,7 +12,7 @@ public class ProfilesContractTests
     const string Candidate = "/api/v1/candidate/profile", Company = "/api/v1/employer/company";
     static CancellationToken CT => TestContext.Current.CancellationToken;
 
-    static async Task<HttpClient> Account(ApiFactory host, string role)
+    internal static async Task<HttpClient> Account(ApiFactory host, string role)
     {
         var client = host.Client();
         var email = $"{Guid.NewGuid():N}@example.invalid";
