@@ -42,6 +42,7 @@ export function ProtectedRoute({role}) {
         {editor(role) && <Link to={editor(role)}><PencilLine/>{role==='Candidate'?'My profile':'Company profile'}</Link>}
         {role==='Employer' && <Link to="/employer/jobs"><BriefcaseBusiness/>Manage jobs</Link>}
         {role==='Candidate' && <Link to="/candidate/applications"><FileText/>My applications</Link>}
+        {role==='Employer' && <Link to="/employer/applicants"><FileText/>Applicants</Link>}
       </nav>
       <main className="space-y-5 min-w-0">{location.state?.denied && <p role="alert">That page is restricted to another role.</p>}<Outlet/></main>
     </div>

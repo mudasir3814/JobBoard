@@ -1,3 +1,4 @@
+import {SnapshotDownload} from '../components/SnapshotDownload'
 import {useState} from 'react'
 import {Link} from 'react-router'
 import {useApplications} from '../hooks/useApplications'
@@ -24,6 +25,7 @@ export function MyApplications() {
     <ApplicationPage result={result} setPage={setPage}>
       {result.data?.items.map(item=><HistoryRow key={item.id||item.historyRef} item={item}>
         <div className="flex flex-wrap gap-4 items-center font-semibold">
+          <SnapshotDownload id={item.id}/>
           {item.availability==='Open' && <Link className="underline" to={'/jobs/'+item.jobId}>View job and company</Link>}
           {!item.readOnly && item.status==='Pending' && <button className="cursor-pointer text-red-800" onClick={()=>select(item)}>Withdraw</button>}
         </div>

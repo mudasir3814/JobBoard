@@ -19,7 +19,8 @@ export function Access({registerMode}) {
     const management = user.role === 'Employer' &&
       /^\/employer\/jobs(?:\/new|\/[0-9a-f-]{36}\/edit)?$/i.test(from)
     const application = user.role==='Candidate' && /^\/candidate\/(applications|apply\/[0-9a-f-]{36})$/i.test(from)
-    const allowed = from && (application || management || [home(user.role),editor(user.role)].includes(from))
+    const review = user.role==='Employer' && /^\/employer\/applicants(\/[0-9a-f-]{36})?$/i.test(from)
+    const allowed = from && (review || application || management || [home(user.role),editor(user.role)].includes(from))
     return <Navigate replace to={allowed ? state.from : home(user.role)}
       state={{denied:!!state?.from && !allowed}}/>
   }

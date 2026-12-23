@@ -67,7 +67,7 @@ export function ManageJobs() {
           </div>
           <p>{job.location} · PKR {currency.format(job.minSalary)} – {currency.format(job.maxSalary)} / month</p>
           <div className="flex flex-wrap gap-4 py-4 text-sm">
-            <span><Users/>{job.applicantCount} {job.applicantCount===1?'applicant':'applicants'}</span>
+            <Link className="underline" to={'/employer/applicants?jobId='+job.id}><span><Users/>{job.applicantCount} {job.applicantCount===1?'applicant':'applicants'}</span></Link>
             <span><CalendarDays/>Deadline {date.format(new Date(job.deadlineDate))}</span>
             <span>Posted {date.format(new Date(job.postedAt))}</span>
           </div>

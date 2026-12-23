@@ -1,3 +1,5 @@
+import {reviewRoutes} from './applicantReview'
+import {reviews} from '../services/applicantReview'
 import {applicationRoutes,ApplicationSummary} from './applications'
 import {jobRoutes, EmployerSummary} from './jobManagement'
 import { CandidateProfile } from '../pages/CandidateProfile'
@@ -21,9 +23,10 @@ function BoardRoutes({check}) {
       <Route key={role} path={home(role)} element={<ProtectedRoute key={location.key} role={role}/>}>
         {role==="Candidate" && applicationRoutes}
         {role==="Employer" && jobRoutes}
+        {role==="Employer" && reviewRoutes}
         {role==="Candidate" && <Route path="profile" element={<CandidateProfile/>}/>}
         {role==="Employer" && <Route path="company" element={<CompanyProfile/>}/>}
-        <Route index element={role!=="Administrator"?<><Dashboard role={role}/>{role==="Candidate" && <ApplicationSummary/>}{role==="Employer" && <EmployerSummary/>}</>:<section className="panel"><h1>{role} workspace</h1><p>Signed in as {user?.email}</p></section>}/>
+        <Route index element={role!=="Administrator"?<><Dashboard role={role}/>{role==="Candidate" && <ApplicationSummary/>}{role==="Employer" && <><EmployerSummary/><ApplicationSummary path={reviews} label="Applicant review"/></>}</>:<section className="panel"><h1>{role} workspace</h1><p>Signed in as {user?.email}</p></section>}/>
       </Route>)}
     <Route path="*" element={<Navigate replace to="/"/>}/>
   </Routes>
