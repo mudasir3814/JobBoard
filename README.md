@@ -1,6 +1,6 @@
 # Job Board
 
-Job Board supports public job discovery, employer posting management and protected account workspaces. The React client talks to the ASP.NET Core API and PostgreSQL. Candidates can submit and track applications. Employers can review applicants and record hiring decisions.
+Job Board supports public job discovery, employer posting management and protected account workspaces. The React client talks to the ASP.NET Core API and PostgreSQL. Candidates can submit and track applications. Employers can review applicants and record hiring decisions. Candidates can save jobs from cards or details and manage them at `/candidate/saved`. Provisioned administrators use `/admin` for account and posting moderation. See [M6 verification](docs/verification/M6.md) for deletion and recovery checks. The API defaults to 32 pooled connections unless the database connection string specifies a maximum.
 
 ## Prerequisites
 
@@ -118,7 +118,7 @@ Terminal 2:
 npm.cmd --prefix frontend run dev -- --host localhost --port 5173 --strictPort
 ```
 
-Open [the shell](https://localhost:5173), [Swagger](https://localhost:7043/swagger/index.html) or [readiness](https://localhost:7043/health/ready). Development Swagger exposes readiness and the [account, profile, job management and discovery APIs](specs/001-job-board/contracts/api.md). Vite uses the ignored localhost key. Only the public API base is passed through VITE_ settings. For production use a same-origin HTTPS host, build without the development VITE_API_BASE_URL and configure the host to send the headers in frontend/public/_headers.
+Open [the shell](https://localhost:5173), [Swagger](https://localhost:7043/swagger/index.html) or [readiness](https://localhost:7043/health/ready). Development Swagger exposes readiness and the [account, profile, job, application, moderation and saved job APIs](specs/001-job-board/contracts/api.md). Vite uses the ignored localhost key. Only the public API base is passed through VITE_ settings. For production use a same-origin HTTPS host, build without the development VITE_API_BASE_URL and configure the host to send the headers in frontend/public/_headers.
 
 ## Manual checks and shutdown
 
