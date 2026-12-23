@@ -1,6 +1,6 @@
 # Job Board
 
-Job Board supports public job discovery, employer posting management and protected account workspaces. The React client talks to the ASP.NET Core API and PostgreSQL. Application submission and saved jobs are outside M4.
+Job Board supports public job discovery, employer posting management and protected account workspaces. The React client talks to the ASP.NET Core API and PostgreSQL. Candidates can submit and track applications. Employers can review applicants and record hiring decisions.
 
 ## Prerequisites
 
@@ -91,6 +91,14 @@ try {
 ```
 
 The fixture includes 1,024 initially open postings and four unavailable controls. The first run anchors dates at UTC midnight. Existing dates are retained, so availability changes naturally as the dataset ages. Search for Orbit to inspect a 25-job example with tied dates. See [the M4 walkthrough](docs/verification/US4.md), [performance measurements](docs/verification/search.md) and [G4 evidence](docs/verification/M4.md).
+
+## Applying and reviewing
+
+Use a fresh Employer and Candidate for a walkthrough so you can review both sides of the same application. As Employer save a complete company and publish three jobs with future deadlines. As Candidate save your full name, headline, skills and profile PDF. Education and experience are optional. Find each posting at /jobs and choose Apply now. Enter a cover letter, then select the profile PDF or a separate PDF up to 5,000,000 bytes. If a response is interrupted, check My applications before retrying.
+
+Open /candidate/applications to check the outcome, download the submitted copy or withdraw a writable Pending application. Withdrawal is final. A second submission for the same job is blocked. As the owning Employer follow the applicant count in Manage jobs or use /employer/applicants for all postings, including archives. Select Review applicant to see professional information, the letter and the submitted PDF. Pending and Shortlisted can switch or become Hired or Rejected. Use separate records for each final outcome.
+
+Each submission has a private independent snapshot. Keep storage and the database together when moving local deployments. The API locks the involved users in UUID order, then the candidate profile, job and affected application. The unique candidate-job index remains authoritative. For application changes supply the displayed version as a quoted If-Match header. Refresh after a conflict before confirming another change. The [API contract](specs/001-job-board/contracts/api.md), [candidate checks](docs/verification/US5.md), [employer checks](docs/verification/US6.md) and [G5 report](docs/verification/M5.md) describe the eight operations and expected outcomes.
 
 ## Run locally
 
