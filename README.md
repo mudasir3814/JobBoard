@@ -2,6 +2,10 @@
 
 Job Board supports public job discovery, employer posting management and protected account workspaces. The React client talks to the ASP.NET Core API and PostgreSQL. Candidates can submit and track applications. Employers can review applicants and record hiring decisions. Candidates can save jobs from cards or details and manage them at `/candidate/saved`. Provisioned administrators use `/admin` for account and posting moderation. See [M6 verification](docs/verification/M6.md) for deletion and recovery checks. The API defaults to 32 pooled connections unless the database connection string specifies a maximum.
 
+## Evaluation guide
+
+The client uses reusable React forms and route guards for navigation. The API independently checks Identity roles, session versions, ownership and input before calling EF Core services. PostgreSQL enforces unique applications and bookmarks under concurrency. Private files stay outside the web root. See the [API and local Postman run](docs/api.md), [database](docs/database.md), [demonstration](docs/demo.md), [deployment checklist](docs/deployment.md) and [M7 status](docs/verification/M7.md).
+
 ## Prerequisites
 
 Use Windows PowerShell from the repository root, Git, fnm, Node 24.24.0 with bundled npm, .NET SDK 10.0.405 and Docker Desktop with Linux containers and Compose. See [versions](docs/setup/versions.md). The SDK can be installed system-wide or under %LOCALAPPDATA%/JobBoard/dotnet10. Keep ports 5432, 5173 and 7043 free. Use the official Microsoft SDK archive with its published SHA-512 and the official Node distribution through fnm. If Node 24 is missing run `fnm install 24.24.0`.
@@ -33,7 +37,7 @@ The helper selects project jobboard-m1. On a new database volume Compose mounts 
 
 ## Schema and tests
 
-After the connection checks pass, apply the committed migration. The API's explicit local migration mode checks jobboard_dev. Tests independently check jobboard_test on the connection used for writes. No automatic migrations on normal API startup. Run the dedicated migration case before the first full test run. Synthetic non-login fixture rows roll back after each case.
+After the connection checks pass, apply the committed migration. The API's explicit local migration mode checks jobboard_dev. Tests independently check jobboard_test on the connection used for writes. No automatic migrations on normal API startup. Run the dedicated migration case before the first full test run. HTTP integration tests can retain synthetic fixture rows in the guarded test database. Never point them at development or production data.
 
 ```powershell
 dotnet build backend/JobBoard.slnx
@@ -119,6 +123,10 @@ npm.cmd --prefix frontend run dev -- --host localhost --port 5173 --strictPort
 ```
 
 Open [the shell](https://localhost:5173), [Swagger](https://localhost:7043/swagger/index.html) or [readiness](https://localhost:7043/health/ready). Development Swagger exposes readiness and the [account, profile, job, application, moderation and saved job APIs](specs/001-job-board/contracts/api.md). Vite uses the ignored localhost key. Only the public API base is passed through VITE_ settings. For production use a same-origin HTTPS host, build without the development VITE_API_BASE_URL and configure the host to send the headers in frontend/public/_headers.
+
+## Troubleshooting
+
+If restoring fails, confirm the pinned SDK, Node version, package feeds and lock files before retrying. Start each terminal from the repository root and load Use-Local.ps1. A 401 after refresh or reinstatement requires a fresh login. For a 409, reload the item before deciding again. A missing file requires checking the private storage mount and service permissions. If port 5432 is occupied, check the running Compose project before changing anything. Never remove a volume to resolve a setup error.
 
 ## Manual checks and shutdown
 
