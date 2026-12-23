@@ -18,7 +18,7 @@ public sealed class AdminUsersController(IModerationService service) : Controlle
     [ProducesResponseType(204)]
     public async Task<IActionResult> Suspend(Guid id)
     {
-        await service.Suspend(PageRequest.Target(Request,id));
+        await service.Suspend(await PageRequest.Target(Request,id));
         return NoContent();
     }
 
@@ -26,7 +26,7 @@ public sealed class AdminUsersController(IModerationService service) : Controlle
     [ProducesResponseType(204)]
     public async Task<IActionResult> Reinstate(Guid id)
     {
-        await service.Reinstate(PageRequest.Target(Request,id));
+        await service.Reinstate(await PageRequest.Target(Request,id));
         return NoContent();
     }
 
@@ -34,7 +34,7 @@ public sealed class AdminUsersController(IModerationService service) : Controlle
     [ProducesResponseType(204)]
     public async Task<IActionResult> Erase(Guid id)
     {
-        await service.Erase(PageRequest.Target(Request,id));
+        await service.Erase(await PageRequest.Target(Request,id));
         return NoContent();
     }
 }

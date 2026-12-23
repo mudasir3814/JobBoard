@@ -11,7 +11,7 @@ export function useApplications(path,page=1) {
     api.get(path,{params:page?{page}:undefined,signal:controller.signal}).then(({data})=>{
       if(!controller.signal.aborted)setResult({key,data})
     }).catch(e=>{
-      if(!controller.signal.aborted)setResult({key,error:e.problem?.title||'Unable to load applications.'})
+      if(!controller.signal.aborted)setResult({key,error:e.problem?.title||'Unable to load this list. Please retry.'})
     })
     return ()=>controller.abort()
   },[api,key,path,page])

@@ -22,7 +22,7 @@ export function HistoryRow({item,children}) {
 export function ApplicationPage({result,setPage,children,label="applications"}) {
   const {data,error,reload}=result
   if(error) return <section className="panel"><p role="alert">{error}</p><button className="refresh" onClick={reload}>Retry</button></section>
-  if(!data) return <p role="status">Loading {label}…</p>
+  if(!data) return <div role="status">Loading {label}…<div aria-hidden="true" className="mt-3 h-24 rounded-xl bg-slate-200 motion-safe:animate-pulse"/></div>
   if(!data.total) return <p className="panel">No {label} yet.</p>
   return <>
     {children}

@@ -20,14 +20,14 @@ public sealed class SavedJobsController(ISavedJobsService service) : ControllerB
     [ProducesResponseType<Saved>(201),ProducesResponseType<Saved>(200)]
     public async Task<ActionResult<Saved>> Save(Guid jobId)
     {
-        var (item,created)=await service.Save(Owner,HttpContext.SessionNumber(),PageRequest.Target(Request,jobId));
+        var (item,created)=await service.Save(Owner,HttpContext.SessionNumber(),await PageRequest.Target(Request,jobId));
         return StatusCode(created?201:200,item);
     }
 
     [HttpDelete("{jobId}"),ProducesResponseType(204)]
     public async Task<IActionResult> Remove(Guid jobId)
     {
-        await service.Remove(Owner,HttpContext.SessionNumber(),PageRequest.Target(Request,jobId));
+        await service.Remove(Owner,HttpContext.SessionNumber(),await PageRequest.Target(Request,jobId));
         return NoContent();
     }
 }

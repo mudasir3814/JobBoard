@@ -14,6 +14,26 @@ namespace JobBoard.Tests.Integration;
 
 public class SavedJobsContractTests
 {
+    [Theory]
+    [InlineData("",true)]
+    [InlineData("{}",false)]
+    public async Task UnknownLengthSaveAcceptsOnlyEmptyContent(string body,bool empty)
+    {
+        var http=new Microsoft.AspNetCore.Http.DefaultHttpContext();
+        http.Features.Set<Microsoft.AspNetCore.Http.Features.IHttpRequestBodyDetectionFeature>(new PossibleBody());
+        http.Request.Body=new MemoryStream(System.Text.Encoding.UTF8.GetBytes(body));
+        var id=Guid.NewGuid();
+        if(empty) Assert.Equal(id,await JobBoard.Api.DTOs.PageRequest.Target(http.Request,id));
+        else await Assert.ThrowsAsync<JobBoard.Api.Services.BoardError>(async ()=>{
+            await JobBoard.Api.DTOs.PageRequest.Target(http.Request,id);
+        });
+    }
+
+    private sealed class PossibleBody : Microsoft.AspNetCore.Http.Features.IHttpRequestBodyDetectionFeature
+    {
+        public bool CanHaveBody=>true;
+    }
+
     const string Saved="/api/v1/candidate/saved";
 
     [Fact]

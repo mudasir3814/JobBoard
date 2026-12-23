@@ -13,10 +13,13 @@ public sealed class PageRequest
         return Math.Min(Page,1+Math.Max(0,total-1)/PageSize);
     }
 
-    public static Guid Target(HttpRequest request,Guid id)
+    public static async Task<Guid> Target(HttpRequest request,Guid id)
     {
+        // HTTP/2 can permit a body even for an empty PUT. Inspect at most one byte.
+        var possible=request.HttpContext.Features
+            .Get<Microsoft.AspNetCore.Http.Features.IHttpRequestBodyDetectionFeature>()?.CanHaveBody==true;
         if(id==Guid.Empty || request.Query.Count!=0 || request.ContentLength>0 ||
-            request.HttpContext.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpRequestBodyDetectionFeature>()?.CanHaveBody==true)
+            (possible && await request.Body.ReadAsync(new byte[1],request.HttpContext.RequestAborted)>0))
             throw new BoardError(400,"invalid","Expected only a resource identifier.");
         return id;
     }

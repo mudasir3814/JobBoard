@@ -18,7 +18,7 @@ public sealed class AdminJobsController(IModerationService service) : Controller
     [ProducesResponseType(204)]
     public async Task<IActionResult> Remove(Guid id)
     {
-        await service.Remove(PageRequest.Target(Request,id));
+        await service.Remove(await PageRequest.Target(Request,id));
         return NoContent();
     }
 }
