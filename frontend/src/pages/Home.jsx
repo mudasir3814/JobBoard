@@ -7,6 +7,8 @@ import {Company,JobCard,LoadState} from '../components/JobCard'
 import {parameters,salary,date} from '../services/jobDiscovery'
 import {jobTypes} from '../services/jobManagement'
 
+import {SaveButton} from '../components/SaveButton'
+
 export function Home({check}) {
   const navigate=useNavigate()
   const {user}=useAuthentication()
@@ -51,7 +53,7 @@ export function JobDetail() {
   return <div className="max-w-3xl mx-auto py-9">
     <Link className="font-semibold" to={state?.back?.startsWith('/jobs?')?state.back:'/jobs'}>← Back to jobs</Link>
     {!job?<LoadState result={result}/>:<article className="panel mt-6 space-y-5">
-      <Company job={job}/><span className="badge Connected">{job.availability}</span>
+      <Company job={job}/><SaveButton id={job.id}/><span className="badge Connected">{job.availability}</span>
       <h1>{job.title}</h1><p>{job.location} · {jobTypes[job.jobType]}</p>
       <p className="text-xl font-bold text-teal-800">{salary(job)}</p>
       <p>Posted {date.format(new Date(job.postedAt))} · Deadline {date.format(new Date(job.deadlineDate))} (Pakistan Standard Time)</p>

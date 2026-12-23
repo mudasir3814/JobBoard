@@ -15,6 +15,7 @@ public sealed class AdminJobsController(IModerationService service) : Controller
     public Task<JobPage> List([FromQuery] PageRequest request)=>service.Jobs(request);
 
     [HttpDelete("{id}")]
+    [ProducesResponseType(204)]
     public async Task<IActionResult> Remove(Guid id)
     {
         await service.Remove(PageRequest.Target(Request,id));

@@ -15,6 +15,8 @@ public sealed record PlatformOptions(string Database, string Origin)
             uri.Scheme != "https" || uri.GetLeftPart(UriPartial.Authority) != origin ||
             uri.UserInfo.Length > 0)
             throw new InvalidOperationException("An exact HTTPS frontend origin is required.");
-        return new(connection!, origin!);
+        // Leave connections for other local clients during concurrent saves.
+        if (!db.ShouldSerialize("Maximum Pool Size")) db.MaxPoolSize = 32;
+        return new(db.ConnectionString, origin!);
     }
 }

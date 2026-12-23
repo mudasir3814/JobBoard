@@ -1,3 +1,4 @@
+import {SaveButton} from './SaveButton'
 import {Link,useLocation} from 'react-router'
 import {MapPin,CalendarDays,ArrowUpRight} from 'lucide-react'
 import {useAuthentication} from '../hooks/useAuthentication'
@@ -13,7 +14,7 @@ export function Company({job}) {
   </div>
 }
 
-export function JobCard({job}) {
+export function JobCard({job,saved=false}) {
   const location=useLocation()
   return <article className="panel vacancy">
     <Company job={job}/>
@@ -27,6 +28,7 @@ export function JobCard({job}) {
       <span>Posted {date.format(new Date(job.postedAt))}</span>
       <span className="inline-flex gap-1"><CalendarDays size={15}/>Closes {date.format(new Date(job.deadlineDate))}</span>
     </div>
+    {!saved && <SaveButton id={job.id}/>}
   </article>
 }
 

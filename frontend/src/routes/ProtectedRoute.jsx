@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router'
-import { FileText, BriefcaseBusiness, LogOut, LayoutDashboard, PencilLine } from 'lucide-react'
+import { Bookmark, FileText, BriefcaseBusiness, LogOut, LayoutDashboard, PencilLine } from 'lucide-react'
 import { current, logout } from '../services/authentication'
 import { useAuthentication, home, editor } from '../hooks/useAuthentication'
 import { Brand } from '../components/Brand'
@@ -39,6 +39,7 @@ export function ProtectedRoute({role}) {
     <div className="wrap grid gap-6 md:grid-cols-[210px_minmax(0,1fr)] py-8">
       <nav className="rail" aria-label={role}><strong>{role}</strong>
         <Link to={home(role)}><LayoutDashboard/>Dashboard</Link>
+        {role==='Candidate' && <Link to="/candidate/saved"><Bookmark/>Saved jobs</Link>}
         {editor(role) && <Link to={editor(role)}><PencilLine/>{role==='Candidate'?'My profile':'Company profile'}</Link>}
         {role==='Employer' && <Link to="/employer/jobs"><BriefcaseBusiness/>Manage jobs</Link>}
         {role==='Candidate' && <Link to="/candidate/applications"><FileText/>My applications</Link>}

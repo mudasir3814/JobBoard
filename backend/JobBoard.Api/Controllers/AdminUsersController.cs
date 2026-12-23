@@ -15,6 +15,7 @@ public sealed class AdminUsersController(IModerationService service) : Controlle
     public Task<UserPage> List([FromQuery] PageRequest request)=>service.Users(request);
 
     [HttpPost("{id}/suspend")]
+    [ProducesResponseType(204)]
     public async Task<IActionResult> Suspend(Guid id)
     {
         await service.Suspend(PageRequest.Target(Request,id));
@@ -22,6 +23,7 @@ public sealed class AdminUsersController(IModerationService service) : Controlle
     }
 
     [HttpPost("{id}/reinstate")]
+    [ProducesResponseType(204)]
     public async Task<IActionResult> Reinstate(Guid id)
     {
         await service.Reinstate(PageRequest.Target(Request,id));
@@ -29,6 +31,7 @@ public sealed class AdminUsersController(IModerationService service) : Controlle
     }
 
     [HttpDelete("{id}")]
+    [ProducesResponseType(204)]
     public async Task<IActionResult> Erase(Guid id)
     {
         await service.Erase(PageRequest.Target(Request,id));

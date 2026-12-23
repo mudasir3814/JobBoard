@@ -22,6 +22,7 @@ builder.Services.AddIdentityCore<ApplicationUser>(o =>
 }).AddRoles<IdentityRole<Guid>>().AddEntityFrameworkStores<JobBoardContext>().AddSignInManager();
 builder.Services.ConfigureSessions(builder.Configuration);
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IModerationService,Moderation>();
+builder.Services.AddScoped<JobBoard.Api.Interfaces.ISavedJobsService,SavedJobs>();
 builder.Services.AddScoped<Accounts>();
 builder.Services.AddScoped<ResumeSnapshot>();
 builder.Services.AddScoped<Applications>();

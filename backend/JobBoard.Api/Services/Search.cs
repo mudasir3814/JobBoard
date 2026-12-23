@@ -10,7 +10,7 @@ public sealed partial class JobDiscovery(JobBoardContext db,TimeProvider clock) 
     public static string Pattern(string? value) => string.IsNullOrWhiteSpace(value) ? "" :
         "%" + value.Trim().Replace("!","!!").Replace("%","!%").Replace("_","!_") + "%";
 
-    private IQueryable<PublicJob> Available(string? keyword)
+    internal IQueryable<PublicJob> Available(string? keyword)
     {
         var today = Availability.Today(clock.GetUtcNow());
         var pattern = Pattern(keyword);

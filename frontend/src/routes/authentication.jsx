@@ -1,3 +1,4 @@
+import {savedRoutes} from './savedJobs'
 import {moderationRoutes} from './moderation'
 import {AdminDashboard} from '../pages/AdminUsers'
 import {reviewRoutes} from './applicantReview'
@@ -24,6 +25,7 @@ function BoardRoutes({check}) {
     {['Candidate','Employer','Administrator'].map(role =>
       <Route key={role} path={home(role)} element={<ProtectedRoute key={location.key} role={role}/>}>
         {role==="Candidate" && applicationRoutes}
+        {role==="Candidate" && savedRoutes}
         {role==="Employer" && jobRoutes}
         {role==="Employer" && reviewRoutes}
         {role==="Administrator" && moderationRoutes}
