@@ -18,6 +18,8 @@ public sealed class ResumeSnapshot(IFileStorage files)
         return await files.Write(alternate ?? profile,".pdf");
     }
 
+    public Task<byte[]> Read(string key) => files.Read(key);
+
     public void Discard(string key)
     {
         try { files.Remove(key); }

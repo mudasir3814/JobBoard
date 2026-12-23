@@ -15,5 +15,5 @@ public interface ICandidateRow { }
 
 public record ApplicationView(Guid Id,Guid? JobId,string? Title,string Status,DateTimeOffset SubmittedAt,
     string Availability,bool ReadOnly,string Version) : ICandidateRow;
-public record AnonymousHistory(Guid HistoryRef,string Status,DateOnly ApplicationDate) : ICandidateRow;
+public record AnonymousHistory(Guid HistoryRef,string Status,DateOnly ApplicationDate) : ICandidateRow,IApplicantRow;
 public record HistoryPage<T>(T[] Items,int Page,int PageSize,int Total);

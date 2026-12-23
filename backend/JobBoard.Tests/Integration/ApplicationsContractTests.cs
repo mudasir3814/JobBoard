@@ -1,4 +1,5 @@
 using JobBoard.Api.Data;
+using JobBoard.Api.Services;
 using JobBoard.Api.DTOs;
 using JobBoard.Api.Entities;
 using JobBoard.Api.FileStorage;
@@ -69,6 +70,28 @@ public class ApplicationsContractTests
         var request=new HttpRequestMessage(HttpMethod.Post,$"{Mine}/{id}/withdraw");
         if(version.HasValue) request.Headers.IfMatch.ParseAdd($"\"{version}\"");
         return client.SendAsync(request,CT);
+    }
+
+    private sealed class DeadlineClock : TimeProvider
+    {
+        private int calls;
+        public override DateTimeOffset GetUtcNow() => DateTimeOffset.UtcNow.AddDays(calls++==0?0:15);
+    }
+
+    [Fact]
+    public async Task ExpiryAfterStagingRollsBackAndDiscardsSnapshot()
+    {
+        await using var db=await TestDatabaseGuard.OpenAsync();
+        await using var host=new ApiFactory();
+        using var owner=await Account(host,"Employer");
+        using var candidate=await Account(host,"Candidate");
+        var job=(await Jobs(db,owner,1))[0];
+        var profile=await Complete(db,host,candidate,ProfilesRulesTests.Pdf());
+        var service=new Applications(db,new DeadlineClock(),new ResumeSnapshot(host.Services.GetRequiredService<IFileStorage>()));
+        var error=await Assert.ThrowsAsync<BoardError>(()=>service.Submit(profile.UserId,0,job.Id,new Submission {CoverLetter="Example"}));
+        Assert.Equal("unavailable",error.Code);
+        Assert.Single(host.Storage.GetFiles());
+        Assert.False(await db.Applications.AnyAsync(a=>a.JobId==job.Id,CT));
     }
 
     [Fact]

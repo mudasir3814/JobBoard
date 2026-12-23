@@ -24,6 +24,7 @@ builder.Services.ConfigureSessions(builder.Configuration);
 builder.Services.AddScoped<Accounts>();
 builder.Services.AddScoped<ResumeSnapshot>();
 builder.Services.AddScoped<Applications>();
+builder.Services.AddScoped<JobBoard.Api.Interfaces.IApplicantReviewService>(s=>s.GetRequiredService<Applications>());
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IApplicationsService>(s=>s.GetRequiredService<Applications>());
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IJobDiscoveryService, JobDiscovery>();
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IJobManagementService, JobManagement>();

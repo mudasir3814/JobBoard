@@ -1,3 +1,4 @@
+using JobBoard.Api.DTOs;
 using Microsoft.OpenApi;
 
 namespace JobBoard.Api.Configuration;
@@ -12,8 +13,13 @@ internal static class OpenApi
             options.SwaggerDoc("v1", new OpenApiInfo
             {
                 Title = "Job Board", Version = "v1",
-                Description = "Accounts, profiles and readiness. Versioned resources use ETag and If-Match. Uploads use multipart/form-data. Errors use application/problem+json."
+                Description = "Accounts, jobs, applications and readiness. Versioned resources use ETag and If-Match. Uploads use multipart/form-data. Errors use application/problem+json."
             });
+            options.UseOneOfForPolymorphism();
+            options.SelectSubTypesUsing(type =>
+                type==typeof(ICandidateRow) ? new[] {typeof(ApplicationView),typeof(AnonymousHistory)} :
+                type==typeof(IApplicantRow) ? new[] {typeof(ApplicantSummary),typeof(AnonymousHistory)} :
+                Type.EmptyTypes);
             options.OperationFilter<BearerOperation>();
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {
