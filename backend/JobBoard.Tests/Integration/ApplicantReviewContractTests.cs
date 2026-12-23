@@ -14,7 +14,7 @@ public class ApplicantReviewContractTests
 {
     const string Reviews="/api/v1/employer/applications";
     static string FilePath(Guid id)=>$"/api/v1/applications/{id}/resume";
-    static Task<HttpResponseMessage> Decide(HttpClient client,Guid id,string status,int? version=1)
+    internal static Task<HttpResponseMessage> Decide(HttpClient client,Guid id,string status,int? version=1)
     {
         var request=new HttpRequestMessage(HttpMethod.Patch,Reviews+"/"+id){ Content=JsonContent.Create(new {status}) };
         if(version.HasValue) request.Headers.IfMatch.ParseAdd($"\"{version}\"");

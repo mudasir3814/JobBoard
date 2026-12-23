@@ -54,7 +54,7 @@ public class ModerationContractTests
     }
     const string Users="/api/v1/admin/users";
     const string Postings="/api/v1/admin/jobs";
-    static async Task<HttpClient> Admin(ApiFactory host)
+    internal static async Task<HttpClient> Admin(ApiFactory host)
     {
         using var scope=host.Services.CreateScope();
         var manager=scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();

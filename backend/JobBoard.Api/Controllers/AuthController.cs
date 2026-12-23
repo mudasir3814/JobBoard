@@ -19,7 +19,7 @@ public class AuthController(IAuthenticationService accounts) : ControllerBase
     [Authorize, HttpGet("me")]
     public Account Me() => HttpContext.Current();
 
-    [Authorize, HttpPost("logout")]
+    [Authorize, HttpPost("logout"), ProducesResponseType(204)]
     public async Task<IActionResult> Logout()
     {
         await accounts.LogoutAsync(HttpContext.Current(), HttpContext.SessionNumber());

@@ -282,11 +282,11 @@ npm.cmd --prefix frontend run test -- --run
 
 ## Phase 11: Polish & Cross-Cutting Concerns - M7
 
-- [ ] T147 M7 / Shared / after T146 / Exercise registration, hiring and withdrawal using separate Pending, Shortlisted, Hired, Rejected and Withdrawn PostgreSQL records in `backend/JobBoard.Tests/Integration/WorkflowTests.cs`. Verify suspension freezes writable Pending, reinstatement restores only eligible actions, terminal states persist and history agrees with counts.
-- [ ] T148 M7 / Shared / after T147 / Run all 38 business HTTP operations against generated OpenAPI and compare schemas and errors in `backend/JobBoard.Tests/Integration/OpenApiTests.cs`. Check: No missing business operations or unexpected payloads.
-- [ ] T149 M7 / Shared / after T148 / Review role, ownership, revocation, inert input, CORS, CSP, HSTS, nosniff and referrer policy, rate limits and log redaction in `docs/verification/security.md`. Verify NFR-01 NFR-03 SC-04 ten trials, no disclosure.
-- [ ] T150 M7 / Shared / after T149 / Audit upload boundaries, replacement, erasure and failed cleanup recovery in `docs/verification/files.md`. Verify NFR-02 EC-15 against retained and erased bytes.
-- [ ] T151 M7 / Shared / after T150 / Repeat simultaneous save, apply and decision tests on separate PostgreSQL connections in `docs/verification/races.md`. Verify NFR-07 SC-03 all 50 pairs per operation and EC-05 pass.
+- [X] T147 M7 / Shared / after T146 / Exercise registration, hiring and withdrawal using separate Pending, Shortlisted, Hired, Rejected and Withdrawn PostgreSQL records in `backend/JobBoard.Tests/Integration/WorkflowTests.cs`. Verify suspension freezes writable Pending, reinstatement restores only eligible actions, terminal states persist and history agrees with counts.
+- [X] T148 M7 / Shared / after T147 / Run all 38 business HTTP operations against generated OpenAPI and compare schemas and errors in `backend/JobBoard.Tests/Integration/OpenApiTests.cs`. Check: No missing business operations or unexpected payloads.
+- [X] T149 M7 / Shared / after T148 / Review role, ownership, revocation, inert input, CORS, CSP, HSTS, nosniff and referrer policy, rate limits and log redaction in `docs/verification/security.md`. Verify NFR-01 NFR-03 SC-04 ten trials, no disclosure.
+- [X] T150 M7 / Shared / after T149 / Audit upload boundaries, replacement, erasure and failed cleanup recovery in `docs/verification/files.md`. Verify NFR-02 EC-15 against retained and erased bytes.
+- [X] T151 M7 / Shared / after T150 / Repeat simultaneous save, apply and decision tests on separate PostgreSQL connections in `docs/verification/races.md`. Verify NFR-07 SC-03 all 50 pairs per operation and EC-05 pass.
 - [ ] T152 M7 / Shared / after T151 / Refine consistent ink, ivory and teal tokens, card grid, mobile tables and badges in `frontend/src/assets/theme.css`. Check: No overflow at 360, 768 and 1440px.
 - [ ] T153 M7 / Shared / after T152 / Audit keyboard focus, contrast, labels, dialogs, alerts and non-color states across 19 screens in `frontend/tests/Accessibility.test.jsx`. Verify NFR-05 complete keyboard journeys.
 - [ ] T154 M7 / Shared / after T153 / Exercise loading skeletons, retries, empty lists, validation and timeout recovery in `frontend/tests/Feedback.test.jsx`. Verify NFR-06 preserve safe inputs and no false success.

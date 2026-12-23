@@ -35,9 +35,35 @@ internal sealed class BearerOperation : Swashbuckle.AspNetCore.SwaggerGen.IOpera
     {
         if (context.ApiDescription.ActionDescriptor.EndpointMetadata
             .OfType<Microsoft.AspNetCore.Authorization.IAuthorizeData>().Any())
+        {
+            foreach(var code in new[]{"401","403"})
+                operation.Responses!.TryAdd(code,Problem());
             operation.Security = [new OpenApiSecurityRequirement
             {
                 [new OpenApiSecuritySchemeReference("Bearer", context.Document)] = []
             }];
+        }
+        foreach(var code in new[]{"400","404","409","429","500"})
+            operation.Responses!.TryAdd(code,Problem());
+        var path=context.ApiDescription.RelativePath!;
+        if(context.ApiDescription.HttpMethod=="GET" && (path.EndsWith("/resume") || path.EndsWith("/logo")))
+        {
+            var response=operation.Responses!["200"];
+            var media=path.EndsWith("/resume") ? new[]{"application/pdf"} : new[]{"image/png","image/jpeg","image/webp"};
+            operation.Responses["200"]=new OpenApiResponse {
+                Description=response.Description,
+                Content=media.ToDictionary(t=>t,_=>new OpenApiMediaType {
+                    Schema=new OpenApiSchema { Type=JsonSchemaType.String, Format="binary" }
+                })
+            };
+        }
+        OpenApiResponse Problem()=>new(){
+            Description="Request failed",
+            Content=new Dictionary<string,OpenApiMediaType>{
+                ["application/problem+json"]=new(){
+                    Schema=context.SchemaGenerator.GenerateSchema(typeof(Microsoft.AspNetCore.Mvc.ProblemDetails),context.SchemaRepository)
+                }
+            }
+        };
     }
 }
