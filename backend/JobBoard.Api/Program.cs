@@ -21,6 +21,7 @@ builder.Services.AddIdentityCore<ApplicationUser>(o =>
     o.Password.RequiredLength = 8;
 }).AddRoles<IdentityRole<Guid>>().AddEntityFrameworkStores<JobBoardContext>().AddSignInManager();
 builder.Services.ConfigureSessions(builder.Configuration);
+builder.Services.AddScoped<JobBoard.Api.Interfaces.IModerationService,Moderation>();
 builder.Services.AddScoped<Accounts>();
 builder.Services.AddScoped<ResumeSnapshot>();
 builder.Services.AddScoped<Applications>();

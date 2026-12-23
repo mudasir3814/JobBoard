@@ -1,0 +1,37 @@
+using JobBoard.Api.Authorization;
+using JobBoard.Api.DTOs;
+using JobBoard.Api.Interfaces;
+using JobBoard.Api.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace JobBoard.Api.Controllers;
+
+[ApiController,ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
+[Authorize(Roles="Administrator"),Route("api/v1/admin/users")]
+public sealed class AdminUsersController(IModerationService service) : ControllerBase
+{
+    [HttpGet]
+    public Task<UserPage> List([FromQuery] PageRequest request)=>service.Users(request);
+
+    [HttpPost("{id}/suspend")]
+    public async Task<IActionResult> Suspend(Guid id)
+    {
+        await service.Suspend(PageRequest.Target(Request,id));
+        return NoContent();
+    }
+
+    [HttpPost("{id}/reinstate")]
+    public async Task<IActionResult> Reinstate(Guid id)
+    {
+        await service.Reinstate(PageRequest.Target(Request,id));
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Erase(Guid id)
+    {
+        await service.Erase(PageRequest.Target(Request,id));
+        return NoContent();
+    }
+}

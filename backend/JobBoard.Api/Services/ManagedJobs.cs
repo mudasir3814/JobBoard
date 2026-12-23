@@ -8,14 +8,14 @@ public sealed partial class JobManagement
     public Task<Category[]> Categories() => db.Categories.OrderBy(c=>c.NormalizedName)
         .Select(c=>new Category(c.Id,c.Name)).ToArrayAsync();
 
-    private IQueryable<Managed> Owned(Guid owner, Guid? id = null)
+    internal IQueryable<Managed> Owned(Guid? owner, Guid? id = null)
     {
         var now = clock.GetUtcNow();
         return from j in db.Jobs.AsNoTracking()
                join c in db.Companies on j.CompanyId equals c.UserId
                join a in db.Users on c.UserId equals a.Id
                join category in db.Categories on j.CategoryId equals category.Id
-               where (id == null || j.Id == id) && j.CompanyId == owner && (j.State == "Open" || j.State == "Closed")
+               where (id == null || j.Id == id) && (owner == null || j.CompanyId == owner) && (j.State == "Open" || j.State == "Closed")
                orderby j.PostedAt descending, j.Id
                select new Managed(j.Id,j.Title!,j.Description!,category.Id,j.Location!,j.JobType!,
                    j.MinSalary!.Value,j.MaxSalary!.Value,j.RequiredSkills!,j.DeadlineDate!.Value,c.Name!,

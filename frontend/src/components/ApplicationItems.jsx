@@ -19,14 +19,14 @@ export function HistoryRow({item,children}) {
   </article>
 }
 
-export function ApplicationPage({result,setPage,children}) {
+export function ApplicationPage({result,setPage,children,label="applications"}) {
   const {data,error,reload}=result
   if(error) return <section className="panel"><p role="alert">{error}</p><button className="refresh" onClick={reload}>Retry</button></section>
-  if(!data) return <p role="status">Loading applications…</p>
-  if(!data.total) return <p className="panel">No applications yet.</p>
+  if(!data) return <p role="status">Loading {label}…</p>
+  if(!data.total) return <p className="panel">No {label} yet.</p>
   return <>
     {children}
-    {data.total>data.pageSize && <nav className="flex flex-wrap gap-3 justify-between" aria-label="Applications">
+    {data.total>data.pageSize && <nav className="flex flex-wrap gap-3 justify-between" aria-label={label==="applications"?"Applications":label}>
       <button className="chip" disabled={data.page===1} onClick={()=>setPage(data.page-1)}>Previous</button>
       <span>Page {data.page}</span>
       <button className="chip" disabled={data.page*data.pageSize>=data.total} onClick={()=>setPage(data.page+1)}>Next</button>
