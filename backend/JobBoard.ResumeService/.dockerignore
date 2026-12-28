@@ -1,0 +1,7 @@
+**
+!bin/
+!bin/p3publish/
+!bin/p3publish/**
+**/*.pfx
+**/*.key
+**/*.pem

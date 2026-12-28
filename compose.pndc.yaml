@@ -1,0 +1,86 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${P3_DB:?}
+      P3_RUNTIME: ${P3_RUNTIME:?}
+      POSTGRES_DB: jobboard_dev
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ${P3_HOME}/schema.sql:/docker-entrypoint-initdb.d/20.sql:ro
+      - ./infra/pndc/runtime.sql:/docker-entrypoint-initdb.d/30.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1"]
+      interval: 5s
+      retries: 20
+    networks: [business]
+  api:
+    build: ./backend/JobBoard.Api
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:17443:7143"]
+    networks: [business, telemetry, ui]
+    environment:
+      ASPNETCORE_URLS: https://+:7143;http://+:9464
+      Kestrel__Certificates__Default__Path: /tls/identity.pfx
+      Cors__AllowedOrigins__0: https://localhost:5173
+      ConnectionStrings__JobBoard: Host=db;Database=jobboard_dev;Username=pndc_runtime;Password=${P3_RUNTIME:?}
+      Jwt__SigningKey: ${P3_JWT:?}
+      Jwt__Issuer: isolated
+      Jwt__Audience: isolated
+      Storage__Root: /logos
+      Resume__Url: https://resume:7443/
+      Resume__Identity: /identity
+      PndcEndpoint: http://jaeger:4317
+      Logging__LogLevel__Default: Warning
+    volumes:
+      - ${P3_HOME}/tls/server/identity.pfx:/tls/identity.pfx:ro
+      - ${P3_HOME}/client:/identity:ro
+      - ${P3_HOME}/logos:/logos
+  resume:
+    build: ./backend/JobBoard.ResumeService
+    networks: [business, telemetry]
+    environment:
+      ResumeHome: /private
+      ResumeContainer: "1"
+      PndcEndpoint: http://jaeger:4317
+    volumes: ["${P3_HOME}/server:/private"]
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    ports: ["127.0.0.1:16686:16686"]
+    networks: [telemetry,ui]
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    ports: ["127.0.0.1:9090:9090"]
+    networks: [telemetry,ui]
+    volumes:
+      - ./infra/pndc/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - series:/prometheus
+  grafana:
+    image: grafana/grafana:12.3.1
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [ui,mail]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${P3_ADMIN:?}
+      GF_SMTP_ENABLED: "true"
+      GF_SMTP_HOST: mailpit:1025
+      GF_SMTP_FROM_ADDRESS: alerts@example.invalid
+      GF_SMTP_STARTTLS_POLICY: NoStartTLS
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./infra/pndc/grafana/source.yaml:/etc/grafana/provisioning/datasources/source.yaml:ro
+      - ./infra/pndc/grafana/provider.yaml:/etc/grafana/provisioning/dashboards/provider.yaml:ro
+      - ./infra/pndc/grafana/dashboard.json:/boards/dashboard.json:ro
+      - ./infra/pndc/grafana/alerts.yaml:/etc/grafana/provisioning/alerting/alerts.yaml:ro
+  mailpit:
+    image: axllent/mailpit:v1.28.0
+    ports: ["127.0.0.1:8025:8025"]
+    networks: [mail,ui]
+networks:
+  business: {internal: true}
+  telemetry: {internal: true}
+  mail: {internal: true}
+  ui: {}
+volumes:
+  data: {}
+  series: {}
