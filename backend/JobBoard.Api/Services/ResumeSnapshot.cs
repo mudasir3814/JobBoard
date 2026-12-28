@@ -20,9 +20,9 @@ public sealed class ResumeSnapshot(IFileStorage files)
 
     public Task<byte[]> Read(string key) => files.Read(key);
 
-    public void Discard(string key)
+    public async Task Discard(string key)
     {
-        try { files.Remove(key); }
+        try { await files.RemoveAsync(key); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // T052 discovers unreferenced objects after the grace period, including crash leftovers.

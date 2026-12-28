@@ -24,7 +24,7 @@ public class ProfilesContractTests
         return client;
     }
 
-    static async Task<HttpResponseMessage> Upload(HttpClient client, string path, byte[] bytes, bool pdf)
+    internal static async Task<HttpResponseMessage> Upload(HttpClient client, string path, byte[] bytes, bool pdf)
     {
         using var body = new MultipartFormDataContent();
         var data = new ByteArrayContent(bytes);

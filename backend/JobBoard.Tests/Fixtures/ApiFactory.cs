@@ -8,7 +8,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace JobBoard.Tests.Fixtures;
 
-public sealed class ApiFactory(string environment = "Testing", bool ready = true)
+public sealed class ApiFactory(string environment = "Testing", bool ready = true,
+    string? resumeUrl=null,string? identity=null)
     : WebApplicationFactory<Program>
 {
     public DirectoryInfo Storage { get; } = Directory.CreateTempSubdirectory("jb-fixture-");
@@ -23,9 +24,18 @@ public sealed class ApiFactory(string environment = "Testing", bool ready = true
         builder.UseSetting("ConnectionStrings:JobBoard", TestDatabaseGuard.Connection);
         builder.UseSetting("Cors:AllowedOrigins:0", "https://localhost:5173");
         builder.UseSetting("Storage:Root", Storage.FullName);
+        if(resumeUrl!=null)
+        {
+            builder.UseSetting("Resume:Url",resumeUrl);
+            builder.UseSetting("Resume:Identity",identity);
+        }
         builder.ConfigureServices(services =>
         {
             services.Replace(ServiceDescriptor.Singleton<TimeProvider>(new FixtureClock()));
+            // Never inherit an operator's remote volume in ordinary tests.
+            if(resumeUrl==null)
+                services.Replace(ServiceDescriptor.Singleton<JobBoard.Api.FileStorage.IFileStorage,
+                    JobBoard.Api.FileStorage.LocalFileStorage>());
             if (!ready) services.Replace(ServiceDescriptor.Singleton<IReadiness>(new Unavailable()));
             if (environment == "Testing")
             {

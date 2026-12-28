@@ -36,15 +36,23 @@ public sealed partial class Applications(JobBoardContext db,TimeProvider clock,R
         var employer=await db.Jobs.Where(j=>j.Id==jobId).Select(j=>(Guid?)j.CompanyId).SingleOrDefaultAsync()
             ?? throw new BoardError(404,"missing","Job unavailable.");
         var alternate=input.Resume==null ? null : await snapshots.Alternate(input.Resume);
-        await using var tx=await db.Database.BeginTransactionAsync();
-        var (profile,job,state)=await Lock(candidate,employer,jobId,candidate,session);
-        ApplicationRules.RequireProfile(profile);
-        ApplicationRules.RequireOpen(job,state,clock.GetUtcNow());
+        var source=await db.Candidates.AsNoTracking().SingleOrDefaultAsync(p=>p.UserId==candidate);
+        ApplicationRules.RequireProfile(source);
+        // T177: stage outside the transaction, then recheck under the existing locks.
         if(await db.Applications.AnyAsync(a=>a.CandidateId==candidate && a.JobId==jobId)) throw Duplicate();
-        var key=await snapshots.Create(profile!.ResumeKey!,alternate);
+        var key=await snapshots.Create(source!.ResumeKey!,alternate);
+        await using var tx=await db.Database.BeginTransactionAsync();
+        Job job;
+        string state;
         var row=new JobApplication {CandidateId=candidate,JobId=jobId,ResumeKey=key,CoverLetter=input.CoverLetter.Trim()};
         try
         {
+            (var profile,job,state)=await Lock(candidate,employer,jobId,candidate,session);
+            ApplicationRules.RequireProfile(profile);
+            if(profile!.Version!=source.Version || profile.ResumeKey!=source.ResumeKey)
+                throw new BoardError(409,"stale_version","Profile changed. Reload and retry.");
+            ApplicationRules.RequireOpen(job,state,clock.GetUtcNow());
+            if(await db.Applications.AnyAsync(a=>a.CandidateId==candidate && a.JobId==jobId)) throw Duplicate();
             ApplicationRules.RequireOpen(job,state,clock.GetUtcNow());
             db.Applications.Add(row);
             await db.SaveChangesAsync();
@@ -52,7 +60,7 @@ public sealed partial class Applications(JobBoardContext db,TimeProvider clock,R
         catch(Exception error)
         {
             await tx.RollbackAsync();
-            snapshots.Discard(key);
+            await snapshots.Discard(key);
             if(error is DbUpdateException { InnerException: PostgresException { SqlState:"23505" } }) throw Duplicate();
             throw;
         }

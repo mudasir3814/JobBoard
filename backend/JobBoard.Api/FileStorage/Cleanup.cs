@@ -14,7 +14,10 @@ public sealed class Cleanup(JobBoardContext db, IFileStorage files, TimeProvider
     {
         if (reconcile)
         {
-            foreach (var key in files.OlderThan(clock.GetUtcNow().AddHours(-1)))
+            IEnumerable<string> keys;
+            try { keys=await files.Inventory(clock.GetUtcNow().AddHours(-1)); }
+            catch(IOException) { keys=[]; } // Still process durable removals and local logos.
+            foreach (var key in keys)
                 if (!await InUse(key) && !await db.PendingFiles.AnyAsync(x=>x.StorageKey==key))
                     db.PendingFiles.Add(new() { StorageKey = key });
             await db.SaveChangesAsync();
@@ -24,7 +27,7 @@ public sealed class Cleanup(JobBoardContext db, IFileStorage files, TimeProvider
             if (await InUse(item.StorageKey)) continue;
             try
             {
-                files.Remove(item.StorageKey);
+                await files.RemoveAsync(item.StorageKey);
                 db.PendingFiles.Remove(item);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

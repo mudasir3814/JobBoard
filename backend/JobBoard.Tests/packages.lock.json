@@ -728,6 +728,13 @@
           "SkiaSharp.NativeAssets.Linux.NoDependencies": "[4.159.0, )",
           "Swashbuckle.AspNetCore": "[10.3.1, )"
         }
+      },
+      "jobboard.resumeservice": {
+        "type": "Project",
+        "dependencies": {
+          "PdfPig": "[0.1.16, )",
+          "Swashbuckle.AspNetCore": "[10.3.1, )"
+        }
       }
     }
   }

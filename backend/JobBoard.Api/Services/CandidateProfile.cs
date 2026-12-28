@@ -46,7 +46,7 @@ public sealed partial class Profiles(JobBoardContext db, IFileStorage files, ISe
         {
             // A definite rollback leaves the original version intact. Ambiguous failures
             // are reconciled after the grace period to avoid deleting a committed file.
-            try { files.Remove(key); }
+            try { await files.RemoveAsync(key); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             throw;
         }

@@ -31,7 +31,16 @@ builder.Services.AddScoped<JobBoard.Api.Interfaces.IApplicationsService>(s=>s.Ge
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IJobDiscoveryService, JobDiscovery>();
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IJobManagementService, JobManagement>();
 builder.Services.AddScoped<JobBoard.Api.Interfaces.IProfilesService, Profiles>();
-builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddSingleton<LocalFileStorage>();
+builder.Services.AddSingleton<IFileStorage>(sp =>
+{
+    var local=sp.GetRequiredService<LocalFileStorage>();
+    var config=sp.GetRequiredService<IConfiguration>();
+    if(config["Resume:Url"] is null && config["Resume:Identity"] is null) return local;
+    var http=ResumeTransport.Connect(config["Resume:Url"]!,config["Resume:Identity"]!);
+    return new ResumeClient(http,local,sp.GetRequiredService<IHttpContextAccessor>());
+});
 builder.Services.AddScoped<Cleanup>();
 if (!builder.Environment.IsEnvironment("Testing") && !builder.Configuration.GetValue<bool>("Fixture:DisableCleanup"))
     builder.Services.AddHostedService<CleanupWorker>();

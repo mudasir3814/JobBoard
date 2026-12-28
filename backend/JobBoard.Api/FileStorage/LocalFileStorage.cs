@@ -8,6 +8,8 @@ public interface IFileStorage
     Task<string> Write(byte[] bytes, string extension);
     Task<byte[]> Read(string key);
     void Remove(string key);
+    Task RemoveAsync(string key) { Remove(key); return Task.CompletedTask; }
+    Task<IEnumerable<string>> Inventory(DateTimeOffset before)=>Task.FromResult(OlderThan(before));
     IEnumerable<string> OlderThan(DateTimeOffset threshold);
 }
 
