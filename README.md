@@ -1,4 +1,4 @@
-# Job Board
+# JobBoard
 
 Job Board supports public job discovery, employer posting management and protected account workspaces. The React client talks to the ASP.NET Core API and PostgreSQL. Candidates can submit and track applications. Employers can review applicants and record hiring decisions. Candidates can save jobs from cards or details and manage them at `/candidate/saved`. Provisioned administrators use `/admin` for account and posting moderation. See [M6 verification](docs/verification/M6.md) for deletion and recovery checks. The API defaults to 32 pooled connections unless the database connection string specifies a maximum.
 
