@@ -39,7 +39,10 @@ public sealed partial class Accounts(JobBoardContext db, UserManager<Application
             if (!result.Succeeded)
             {
                 if (result.Errors.Any(e => e.Code.StartsWith("Duplicate"))) throw Duplicate();
-                throw new BoardError(400, "invalid_registration", "Check your email and password requirements.");
+                throw new BoardError(400, "invalid_registration", "Check your email and password requirements.")
+                {
+                    Errors = RegistrationErrors(result.Errors)
+                };
             }
             if (input.Role == "Candidate") db.Candidates.Add(new() { UserId = user.Id });
             if (!(await users.AddToRoleAsync(user, input.Role)).Succeeded)
@@ -52,6 +55,11 @@ public sealed partial class Accounts(JobBoardContext db, UserManager<Application
             throw Duplicate();
         }
     }
+
+    internal static Dictionary<string,string[]> RegistrationErrors(IEnumerable<IdentityError> errors) =>
+        errors.GroupBy(error => error.Code.StartsWith("Password", StringComparison.Ordinal) ? "password"
+                : error.Code is "InvalidEmail" or "InvalidUserName" ? "email" : "registration")
+            .ToDictionary(group => group.Key, group => group.Select(error => error.Description).ToArray());
 
     private static BoardError Duplicate() => new(409, "duplicate", "An account already uses this email.");
 }

@@ -28,6 +28,13 @@ h2 { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:660
 .board-form { display:grid; gap:16px; grid-template-columns:minmax(0,1fr) }
 .board-form label, legend { font-weight:600 }
 .board-form :is(input:not([type=radio]),textarea) { display:block; width:100%; margin-top:6px; padding:10px; border:1px solid #738889; border-radius:8px; font-weight:400 }
+.board-form [aria-invalid=true] { border-color:#932717 }
+.field-errors { color:#932717; font-size:14px; margin-top:-10px }
+.password-requirements { display:grid; gap:4px; font-size:14px; margin-top:-10px }
+.password-rule { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px }
+.password-rule[data-state=met] { color:#065748 }
+.password-rule[data-state=required] { color:#932717 }
+.password-rule[data-state=neutral] { color:#536b70 }
 .board-form input::file-selector-button { cursor:pointer; font-weight:600; margin-right:12px; color:#065748 }
 .board-form a { text-decoration:underline; color:#065748 }
 .board-form .refresh { margin:0; justify-content:center }
