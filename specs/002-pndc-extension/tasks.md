@@ -1,17 +1,17 @@
 # PNDC extension tasks
 
-Planning only. T165 onward is a separate backlog. US labels refer to [extension stories](spec.md). Follow [plan](plan.md) and [acceptance](acceptance.md) for each item. Work in order with setup and foundational checks within each milestone. Draft tests first and close related tasks only after common checks pass. Record actual owners and reviewers at execution. P1 is independently demonstrable. Stop before T165 until approved.
+P1 verified. P2–P4 pending. T165 onward is a separate backlog. US labels refer to [extension stories](spec.md). Follow [plan](plan.md) and [acceptance](acceptance.md) for each item. Work in order with setup and foundational checks within each milestone. Draft tests first and close related tasks only after common checks pass. Record actual owners and reviewers at execution. P1 is independently demonstrable. Stop after T170 until further approval.
 
 ## P1 — Parallel processing
 
 Entry requires P1 implementation approval. Independently verify US1 using G1.
 
-- [ ] T165 [US1] PN01 Record baseline, environment and races in docs/pndc/P1.md. (entry gate)
-- [ ] T166 [US1] PN02 Define equality, cancellation and cap tests in backend/JobBoard.Tests/Unit/JobAnalyticsTests.cs. (after T165)
-- [ ] T167 [US1] PN02 Implement deterministic sequential and partition-local reduction in backend/JobBoard.Api/Analytics/JobAnalytics.cs and verify rankings. (after T166)
-- [ ] T168 [US1] PN02 PN03 Add detached inputs and timed comparison in backend/JobBoard.Api/Analytics/AnalyticsDemo.cs and backend/JobBoard.Api/Program.cs. Verify normal startup. (after T167)
-- [ ] T169 [US1] PN01 Test both pool settings in backend/JobBoard.Tests/Unit/ConfigurationTests.cs and repeat four integration races. (after T168)
-- [ ] T170 [US1] PN03 PN01 Publish commands in README.md and G1 measurements and outcomes in docs/pndc/P1.md. (after T169)
+- [X] T165 [US1] PN01 Record baseline, environment and races in docs/pndc/P1.md. (entry gate)
+- [X] T166 [US1] PN02 Define equality, cancellation and cap tests in backend/JobBoard.Tests/Unit/JobAnalyticsTests.cs. (after T165)
+- [X] T167 [US1] PN02 Implement deterministic sequential and partition-local reduction in backend/JobBoard.Api/Analytics/JobAnalytics.cs and verify rankings. (after T166)
+- [X] T168 [US1] PN02 PN03 Add detached inputs and timed comparison in backend/JobBoard.Api/Analytics/AnalyticsDemo.cs and backend/JobBoard.Api/Program.cs. Verify normal startup. (after T167)
+- [X] T169 [US1] PN01 Test both pool settings in backend/JobBoard.Tests/Unit/ConfigurationTests.cs and repeat four integration races. (after T168)
+- [X] T170 [US1] PN03 PN01 Publish commands in README.md and G1 measurements and outcomes in docs/pndc/P1.md. (after T169)
 
 ## P2 — Resume microservice and encryption
 

@@ -136,3 +136,15 @@ If restoring fails, confirm the pinned SDK, Node version, package feeds and lock
 4. Press Ctrl+C in each application terminal. In the configured terminal run `docker compose stop db`. This preserves data.
 
 See [M1 evidence](docs/verification/M1.md) and [schema checks](docs/verification/schema.md).
+
+## PNDC P1 job analytics
+
+After local setup with a migrated development database running, use a fresh PowerShell terminal at the repository root.
+
+```powershell
+. ./scripts/Use-Local.ps1
+$env:OutputPath='bin/P1Release/'
+dotnet run --project backend/JobBoard.Api -c Release --no-launch-profile -- --analytics-demo
+```
+
+This Development-only command prints job counts and top skills per visible category, compares both algorithms on two synthetic datasets, then exits. Set Analytics__Workers to a positive integer to request fewer workers. The maximum is four or the available logical processor count, whichever is smaller. See [G1 evidence](docs/pndc/P1.md).
