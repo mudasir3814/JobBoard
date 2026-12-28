@@ -68,6 +68,8 @@ Use a private editor to read the Candidate, Employer or Administrator entry and 
 
 Identity checks passwords with lockout. The 15-minute HS256 bearer token lives in React memory. Reload requires login. Sign-out invalidates all sessions through the account session version. Each protected call checks the current account, role and session version. Outside local setup configure Jwt__SigningKey (random base64, at least 32 decoded bytes), Jwt__Issuer, Jwt__Audience and Storage__Root through private server configuration. Use a dedicated, non-executable directory outside the checkout accessible only to the API identity. Local storage defaults to %LOCALAPPDATA%/JobBoard/files. Never share storage between databases. PdfPig and SkiaSharp parse uploads. The removal queue retries after replacements, on startup and every ten minutes. Unreferenced files have a one-hour grace period.
 
+Public registration is limited to Candidate and Employer. The forms show the existing Identity password rules and field-specific validation feedback; the server policy and registration API contract are unchanged. See [P4 registration evidence](docs/pndc/P4.md).
+
 See [G2 verification](docs/verification/M2.md), [authentication](docs/verification/US1.md), [profile checks](docs/verification/US2.md) and [profile repair](docs/profile-repair.md).
 
 ## Employer job management
@@ -95,6 +97,8 @@ try {
 ```
 
 The fixture includes 1,024 initially open postings and four unavailable controls. The first run anchors dates at UTC midnight. Existing dates are retained, so availability changes naturally as the dataset ages. Search for Orbit to inspect a 25-job example with tied dates. See [the M4 walkthrough](docs/verification/US4.md), [performance measurements](docs/verification/search.md) and [G4 evidence](docs/verification/M4.md).
+
+The P4 rehearsal has a separate `--seed-discovery-only` entry point for an already provisioned isolated P4 database. It requires the Development environment and explicit `Seed:Enabled` opt-in, validates the existing Employer role and all six categories, and does not run Identity provisioning. It is additive and idempotent, but the development database name is shared with other local setups: invoke it only through the verified P4 Compose database network after confirming the Compose project and database. Do not run it against the original development database or production. See [P4 deployment and seed evidence](docs/pndc/P4.md).
 
 ## Applying and reviewing
 
