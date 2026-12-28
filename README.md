@@ -148,3 +148,15 @@ dotnet run --project backend/JobBoard.Api -c Release --no-launch-profile -- --an
 ```
 
 This Development-only command prints job counts and top skills per visible category, compares both algorithms on two synthetic datasets, then exits. Set Analytics__Workers to a positive integer to request fewer workers. The maximum is four or the available logical processor count, whichever is smaller. See [G1 evidence](docs/pndc/P1.md).
+
+## PNDC P2 encrypted resume demonstration
+
+With the local guarded PostgreSQL test database running and initialized, run from the repository root in PowerShell.
+
+```powershell
+. ./scripts/Use-Local.ps1
+$env:OutputPath='bin/P2/'
+dotnet test backend/JobBoard.slnx --filter FullyQualifiedName~ResumeServiceTests
+```
+
+The fixture starts both HTTPS executables on loopback with synthetic accounts, disposable identities and temporary PDF storage. [Evidence and viva guide](docs/pndc/P2.md) · [Independent startup, Docker and migration](docs/deployment.md). Existing installations remain in legacy local mode until explicitly switched. Legacy PDF bytes are unencrypted.

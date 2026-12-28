@@ -68,3 +68,9 @@ Place valid, distinct synthetic profile.pdf, alternate.pdf, replacement.pdf and 
 | DELETE /admin/users/{id} | A C/E | - revoke and anonymize | 204 | 403 admin |
 | GET /admin/jobs | A across owners | paging incl. closed and expired | 200 Page<Managed> | 400 paging |
 | DELETE /admin/jobs/{id} | A existing posting | remove from circulation | 204 | 404 absent |
+
+## P2 internal storage boundary
+
+The same 38 business operations remain public. The API checks roles and ownership before fetching a PDF. Existing no-store and safe problem responses remain in effect. A changed profile during application staging returns 409. An unavailable encrypted store yields a generic 500 for dependent requests. There is no plaintext retry.
+
+The separate [internal contract](../specs/002-pndc-extension/contracts/resumes.md) uses certificate authentication. The workload can fetch private /swagger/v1/swagger.json and /health/ready. The importer can only PUT and GET individual PDF keys. Neither identity belongs in browser configuration.

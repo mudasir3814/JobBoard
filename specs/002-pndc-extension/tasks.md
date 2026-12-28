@@ -1,6 +1,6 @@
 # PNDC extension tasks
 
-P1 verified. P2–P4 pending. T165 onward is a separate backlog. US labels refer to [extension stories](spec.md). Follow [plan](plan.md) and [acceptance](acceptance.md) for each item. Work in order with setup and foundational checks within each milestone. Draft tests first and close related tasks only after common checks pass. Record actual owners and reviewers at execution. P1 is independently demonstrable. Stop after T170 until further approval.
+P1 and P2 verified. P3 and P4 pending. T165 onward is a separate backlog. US labels refer to [extension stories](spec.md). Follow [plan](plan.md) and [acceptance](acceptance.md) for each item. Work in order with setup and foundational checks within each milestone. Draft tests first and close related tasks only after common checks pass. Record actual owners and reviewers at execution. P1 is independently demonstrable. Stop after T180 until further approval.
 
 ## P1 — Parallel processing
 
@@ -17,16 +17,16 @@ Entry requires P1 implementation approval. Independently verify US1 using G1.
 
 Entry requires G1 and governance review before extraction. Independently verify US2 using G2.
 
-- [ ] T171 [US2] PN04 Record team decision in specs/002-pndc-extension/architecture.md and dependency compatibility in docs/pndc/P2.md. Resolve any required amendment before coding. (entry gate)
-- [ ] T172 [US2] PN04 PN05 PN06 PN07 Define identity, encryption, lifecycle and outage tests in backend/JobBoard.Tests/Integration/ResumeServiceTests.cs. (after T171)
-- [ ] T173 [US2] PN04 Add backend/JobBoard.ResumeService/JobBoard.ResumeService.csproj to backend/JobBoard.slnx. Configure private HTTPS, workload identity and readiness in backend/JobBoard.ResumeService/Program.cs. Test denied calls. (after T172)
-- [ ] T174 [US2] PN05 Implement authenticated envelopes and durable nonce reservation in backend/JobBoard.ResumeService/Storage/EncryptedResumeStore.cs. Verify external 256-bit keys, 96-bit nonce, 128-bit tag, version binding, rotation and integrity per data-model.md. (after T173)
-- [ ] T175 [US2] PN04 PN05 Implement validated immutable PUT, GET, DELETE and inventory in backend/JobBoard.ResumeService/Controllers/ResumesController.cs. Verify private OpenAPI and replay behavior. (after T174)
-- [ ] T176 [US2] PN07 PN04 Add authenticated backend/JobBoard.Api/FileStorage/ResumeClient.cs and register in backend/JobBoard.Api/Program.cs. Test cancellation, total timeout and bounded replay. (after T175)
-- [ ] T177 [US2] PN06 PN07 Adapt backend/JobBoard.Api/Services/ResumeSnapshot.cs, Apply.cs, CandidateProfile.cs and ApplicantReview.cs in that directory. Verify transactional rechecks and ownership. (after T176)
-- [ ] T178 [US2] PN06 PN07 Adapt backend/JobBoard.Api/FileStorage/Cleanup.cs and backend/JobBoard.Api/Services/AccountErasure.cs. Verify restart, orphan reconciliation, anonymous history and unchanged logos. (after T177)
-- [ ] T179 [US2] PN05 PN06 Add operator import in backend/JobBoard.ResumeService/Migration/ResumeImport.cs. Rehearse isolated cutover, byte checks, restart and rollback per architecture.md. (after T178)
-- [ ] T180 [US2] PN01 PN04 PN05 PN06 PN07 Record G2 in docs/pndc/P2.md and update README.md, docs/api.md and docs/deployment.md. Verify public contract parity. (after T179)
+- [X] T171 [US2] PN04 Record team decision in specs/002-pndc-extension/architecture.md and dependency compatibility in docs/pndc/P2.md. Resolve any required amendment before coding. (entry gate)
+- [X] T172 [US2] PN04 PN05 PN06 PN07 Define identity, encryption, lifecycle and outage tests in backend/JobBoard.Tests/Integration/ResumeServiceTests.cs. (after T171)
+- [X] T173 [US2] PN04 Add backend/JobBoard.ResumeService/JobBoard.ResumeService.csproj to backend/JobBoard.slnx. Configure private HTTPS, workload identity and readiness in backend/JobBoard.ResumeService/Program.cs. Test denied calls. (after T172)
+- [X] T174 [US2] PN05 Implement authenticated envelopes and durable nonce reservation in backend/JobBoard.ResumeService/Storage/EncryptedResumeStore.cs. Verify external 256-bit keys, 96-bit nonce, 128-bit tag, version binding, rotation and integrity per data-model.md. (after T173)
+- [X] T175 [US2] PN04 PN05 Implement validated immutable PUT, GET, DELETE and inventory in backend/JobBoard.ResumeService/Controllers/ResumesController.cs. Verify private OpenAPI and replay behavior. (after T174)
+- [X] T176 [US2] PN07 PN04 Add authenticated backend/JobBoard.Api/FileStorage/ResumeClient.cs and register in backend/JobBoard.Api/Program.cs. Test cancellation, total timeout and bounded replay. (after T175)
+- [X] T177 [US2] PN06 PN07 Adapt backend/JobBoard.Api/Services/ResumeSnapshot.cs, Apply.cs, CandidateProfile.cs and ApplicantReview.cs in that directory. Verify transactional rechecks and ownership. (after T176)
+- [X] T178 [US2] PN06 PN07 Adapt backend/JobBoard.Api/FileStorage/Cleanup.cs and backend/JobBoard.Api/Services/AccountErasure.cs. Verify restart, orphan reconciliation, anonymous history and unchanged logos. (after T177)
+- [X] T179 [US2] PN05 PN06 Add operator import in backend/JobBoard.ResumeService/Migration/ResumeImport.cs. Rehearse isolated cutover, byte checks, restart and rollback per architecture.md. (after T178)
+- [X] T180 [US2] PN01 PN04 PN05 PN06 PN07 Record G2 in docs/pndc/P2.md and update README.md, docs/api.md and docs/deployment.md. Verify public contract parity. (after T179)
 
 ## P3 — Distributed tracing and monitoring
 
