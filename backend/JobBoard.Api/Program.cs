@@ -64,6 +64,15 @@ builder.Services.AddRateLimiter(o =>
 });
 
 var app = builder.Build();
+if (args.Contains("--analytics-demo"))
+{
+    if (!app.Environment.IsDevelopment()) throw new InvalidOperationException("Development only.");
+    using var cancellation = new CancellationTokenSource();
+    Console.CancelKeyPress += (_, e) => { e.Cancel = true; cancellation.Cancel(); };
+    await JobBoard.Api.Analytics.AnalyticsDemo.RunAsync(app.Services,
+        builder.Configuration.GetValue("Analytics:Workers", 4), cancellation.Token);
+    return;
+}
 if (args.Contains("--migrate-local"))
 {
     if (!app.Environment.IsDevelopment()) throw new InvalidOperationException("Development only.");
