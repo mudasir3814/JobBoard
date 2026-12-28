@@ -160,3 +160,34 @@ dotnet test backend/JobBoard.slnx --filter FullyQualifiedName~ResumeServiceTests
 ```
 
 The fixture starts both HTTPS executables on loopback with synthetic accounts, disposable identities and temporary PDF storage. [Evidence and viva guide](docs/pndc/P2.md) · [Independent startup, Docker and migration](docs/deployment.md). Existing installations remain in legacy local mode until explicitly switched. Legacy PDF bytes are unencrypted.
+
+## PNDC P3 isolated demonstration
+
+From a fresh PowerShell at the repository root with Docker Desktop, the existing local setup, EF tools and Node 24. The P3 file is standalone to avoid connecting to the original database. Use only the dedicated project name in the helper. Setup generates external local identities under %LOCALAPPDATA%/JobBoard-P3-Isolated. Keep that directory private.
+
+```powershell
+. ./scripts/Use-Local.ps1
+foreach ($n in 'Api','ResumeService') {
+    dotnet publish backend/JobBoard.$n -c Release -o backend/JobBoard.$n/bin/p3publish
+    if ($LASTEXITCODE) { throw 'Publish failed' }
+}
+. ./scripts/Use-Pndc.ps1
+dotnet ef migrations script --project backend/JobBoard.Api --configuration Release --output "$env:P3_HOME/schema.sql"
+if ($LASTEXITCODE) { throw 'SQL generation failed' }
+Invoke-PndcStack up -d --build --wait
+Start-Sleep 20
+node scripts/PndcTraffic.mjs
+Start-Sleep 15
+./scripts/Test-PndcTelemetry.ps1
+```
+
+Open [Jaeger](http://127.0.0.1:16686), [Prometheus](http://127.0.0.1:9090/targets), [Grafana](http://127.0.0.1:3000/d/pndc/job-board) and [local Mailpit](http://127.0.0.1:8025). Grafana login is admin. To paste the generated password locally use `Set-Clipboard -Value $env:P3_ADMIN` and clear your clipboard afterward. No external mail account is needed.
+
+```powershell
+node scripts/PndcTraffic.mjs --outage
+Start-Sleep 100
+./scripts/Test-PndcTelemetry.ps1 -CheckAlerts
+Invoke-PndcStack stop
+```
+
+The outage command temporarily pauses the isolated resume container. If interrupted run `Invoke-PndcStack unpause resume`. Use `Invoke-PndcStack up -d --wait` to restart. Preserve the private directory and database volume together. [G3 results and viva notes](docs/pndc/P3.md).

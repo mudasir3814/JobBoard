@@ -1,6 +1,6 @@
 # PNDC extension tasks
 
-P1 and P2 verified. P3 and P4 pending. T165 onward is a separate backlog. US labels refer to [extension stories](spec.md). Follow [plan](plan.md) and [acceptance](acceptance.md) for each item. Work in order with setup and foundational checks within each milestone. Draft tests first and close related tasks only after common checks pass. Record actual owners and reviewers at execution. P1 is independently demonstrable. Stop after T180 until further approval.
+P1 through P3 verified. P4 pending. T165 onward is a separate backlog. US labels refer to [extension stories](spec.md). Follow [plan](plan.md) and [acceptance](acceptance.md) for each item. Work in order with setup and foundational checks within each milestone. Draft tests first and close related tasks only after common checks pass. Record actual owners and reviewers at execution. P1 is independently demonstrable. Stop after T186 until further approval.
 
 ## P1 — Parallel processing
 
@@ -32,12 +32,12 @@ Entry requires G1 and governance review before extraction. Independently verify 
 
 Entry requires G2. Independently verify US3 using G3.
 
-- [ ] T181 [US3] PN08 PN09 Verify package and container compatibility in docs/pndc/P3.md. Define privacy and telemetry checks in scripts/Test-PndcTelemetry.ps1. (entry gate)
-- [ ] T182 [US3] PN08 PN09 Instrument backend/JobBoard.Api/Program.cs and backend/JobBoard.ResumeService/Program.cs. Verify propagation, names, private metrics and sanitized labels. (after T181)
-- [ ] T183 [US3] PN09 PN08 Add backend/JobBoard.Api/Dockerfile, backend/JobBoard.ResumeService/Dockerfile and compose.pndc.yaml with isolated networks, persistent storage and local tools. Check Jaeger spans and private ports. (after T182)
-- [ ] T184 [US3] PN09 Configure infra/pndc/prometheus.yml and infra/pndc/grafana/dashboard.json with provisioning. Verify panels against synthetic traffic. (after T183)
-- [ ] T185 [US3] PN10 Provision infra/pndc/grafana/alerts.yaml and local SMTP capture in compose.pndc.yaml. Verify both rule types fire and resolve. (after T184)
-- [ ] T186 [US3] PN08 PN09 PN10 Recreate stack and record G3 traces, metrics and notifications in docs/pndc/P3.md. Document setup and shutdown in README.md. (after T185)
+- [X] T181 [US3] PN08 PN09 Verify package and container compatibility in docs/pndc/P3.md. Define privacy and telemetry checks in scripts/Test-PndcTelemetry.ps1. (entry gate)
+- [X] T182 [US3] PN08 PN09 Instrument backend/JobBoard.Api/Program.cs and backend/JobBoard.ResumeService/Program.cs. Verify propagation, names, private metrics and sanitized labels. (after T181)
+- [X] T183 [US3] PN09 PN08 Add backend/JobBoard.Api/Dockerfile, backend/JobBoard.ResumeService/Dockerfile and compose.pndc.yaml with isolated networks, persistent storage and local tools. Check Jaeger spans and private ports. (after T182)
+- [X] T184 [US3] PN09 Configure infra/pndc/prometheus.yml and infra/pndc/grafana/dashboard.json with provisioning. Verify panels against synthetic traffic. (after T183)
+- [X] T185 [US3] PN10 Provision infra/pndc/grafana/alerts.yaml and local SMTP capture in compose.pndc.yaml. Verify both rule types fire and resolve. (after T184)
+- [X] T186 [US3] PN08 PN09 PN10 Recreate stack and record G3 traces, metrics and notifications in docs/pndc/P3.md. Document setup and shutdown in README.md. (after T185)
 
 ## P4 — Final PNDC verification
 
