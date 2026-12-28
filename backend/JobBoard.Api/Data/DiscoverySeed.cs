@@ -18,8 +18,13 @@ public static class DiscoverySeed
         var db=services.GetRequiredService<JobBoardContext>();
         await LocalDatabase.VerifyAsync(db,"Development");
         var users=services.GetRequiredService<UserManager<ApplicationUser>>();
+        var roles=services.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
         var accounts=services.GetRequiredService<Accounts>();
-        var password=config["Seed:Employer:Password"]!;
+        var password=config["Seed:Employer:Password"];
+        if (string.IsNullOrWhiteSpace(password))
+            throw new InvalidOperationException("A synthetic employer password is required.");
+        if (!await roles.RoleExistsAsync("Employer"))
+            throw new InvalidOperationException("The Employer role must already exist before discovery seeding.");
         string[] companies=["Cedar Circuit","Indigo Workshop","Meridian Learning","Orchid Media","Summit Ledger","Delta Supply"];
         string[] categories=["Engineering","Design","Education","Marketing","Finance","Operations"];
         string[] titles=["Software Engineer","Product Designer","Learning Specialist","Campaign Manager","Financial Analyst","Operations Coordinator"];
@@ -27,16 +32,26 @@ public static class DiscoverySeed
         string[] locations=["Lahore","Karachi","Islamabad","Multan","Peshawar"];
         string[] types=["full-time","part-time","internship","remote"];
         var categoryIds=await db.Categories.ToDictionaryAsync(c=>c.NormalizedName,c=>c.Id);
+        var missingCategories=categories.Where(name=>!categoryIds.ContainsKey(name.ToUpperInvariant())).ToArray();
+        if (missingCategories.Length>0)
+            throw new InvalidOperationException("All six discovery categories must already exist.");
+        var existingOwners=new ApplicationUser?[companies.Length];
+        for (int n=0;n<companies.Length;n++)
+        {
+            var existing=await users.FindByEmailAsync($"discovery-{n}@example.invalid");
+            if (existing==null) continue;
+            var company=await db.Companies.FindAsync(existing.Id);
+            if (existing.State!="Active" || !await users.IsInRoleAsync(existing,"Employer") ||
+                !await users.CheckPasswordAsync(existing,password) ||
+                company!=null && company.Name!=companies[n])
+                throw new InvalidOperationException("Synthetic account conflict.");
+            existingOwners[n]=existing;
+        }
         var owners=new Guid[companies.Length];
         for (int n=0;n<companies.Length;n++)
         {
-            var email=$"discovery-{n}@example.invalid";
-            var existing=await users.FindByEmailAsync(email);
-            if (existing==null)
-                owners[n]=(await accounts.CreateAsync(new(email,password,"Employer"))).Id;
-            else if (existing.State=="Active" && await users.IsInRoleAsync(existing,"Employer") &&
-                await users.CheckPasswordAsync(existing,password)) owners[n]=existing.Id;
-            else throw new InvalidOperationException("Synthetic account conflict.");
+            owners[n]=existingOwners[n]?.Id ??
+                (await accounts.CreateAsync(new($"discovery-{n}@example.invalid",password,"Employer"))).Id;
             if (await db.Companies.FindAsync(owners[n])==null)
                 db.Companies.Add(new(){UserId=owners[n],Name=companies[n],Description="Synthetic development company",Location=locations[n%5]});
             await db.SaveChangesAsync();
@@ -61,7 +76,7 @@ public static class DiscoverySeed
                 MinSalary=salary,MaxSalary=salary+20000+(i%4)*5000,
                 PostedAt=anchor.AddDays(-(i/8%28)),State=state,
                 ClosedAt=state=="Closed"?anchor:null,RemovedAt=state is "Deleted" or "Removed"?anchor:null,
-                DeadlineDate=Availability.Today(anchor).AddDays(i==1027?-1:30+i%60)
+                DeadlineDate=Availability.Today(anchor).AddDays(30+i%60)
             });
         }
         await db.SaveChangesAsync();

@@ -92,6 +92,12 @@ if (args.Contains("--migrate-local"))
     Console.WriteLine("Verified jobboard_dev: " + string.Join(", ", await db.Database.GetAppliedMigrationsAsync()));
     return;
 }
+if (args.Contains("--seed-discovery-only"))
+{
+    await using var seedScope = app.Services.CreateAsyncScope();
+    await DiscoverySeed.Initialize(seedScope.ServiceProvider, app.Environment);
+    return;
+}
 if (args.Contains("--seed-development"))
 {
     if (!app.Environment.IsDevelopment() || !app.Configuration.GetValue<bool>("Seed:Enabled"))
