@@ -1,0 +1,43 @@
+# Overlay for an isolated, already migrated synthetic development database.
+services:
+  resume:
+    image: mcr.microsoft.com/dotnet/aspnet:10.0
+    working_dir: /src/backend/app
+    command: ["dotnet", "JobBoard.ResumeService.dll"]
+    networks: [pdf]
+    environment:
+      ResumeHome: /private
+      ResumeContainer: "1"
+      ASPNETCORE_HTTP_PORTS: ""
+    volumes:
+      - ./backend/JobBoard.ResumeService/bin/container:/src/backend/app:ro
+      - ${P2_HOME:?private directory required}/server:/private
+  api:
+    image: mcr.microsoft.com/dotnet/aspnet:10.0
+    working_dir: /src/backend/app
+    command: ["dotnet", "JobBoard.Api.dll"]
+    networks: [default, pdf]
+    depends_on:
+      db: {condition: service_healthy}
+      resume: {condition: service_started}
+    ports:
+      - "127.0.0.1:7143:7143"
+    environment:
+      ASPNETCORE_URLS: https://+:7143
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /tls/api.pfx
+      Cors__AllowedOrigins__0: https://localhost:5173
+      ConnectionStrings__JobBoard: Host=db;Database=jobboard_dev;Username=${DEV_DB_USER:?required};Password=${DEV_DB_PASSWORD:?required}
+      Jwt__SigningKey: ${Jwt__SigningKey:?required}
+      Jwt__Issuer: jobboard-local
+      Jwt__Audience: jobboard-browser
+      Storage__Root: /logos
+      Resume__Url: https://resume:7443/
+      Resume__Identity: /identity
+    volumes:
+      - ./backend/JobBoard.Api/bin/container:/src/backend/app:ro
+      - ${P2_HOME}/client:/identity:ro
+      - ${P2_HOME}/tls:/tls:ro
+      - ${P2_HOME}/logos:/logos
+networks:
+  pdf:
+    internal: true

@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root { --ink:#133744; --ivory:#f8f8f3; --teal:#09675f }
+body { background:var(--ivory); color:var(--ink); font-family:system-ui,sans-serif }
+.wrap { width:min(1080px,92%); margin-inline:auto }
+:focus-visible { outline:3px solid #08756a; outline-offset:5px }
+.hero { position:relative; overflow:hidden; background:#dcf2ea; border-radius:24px; padding:clamp(24px,5vw,68px); margin:clamp(20px,4vw,52px) 0 24px }
+h1 { font-size:clamp(44px,6vw,76px); font-weight:750; letter-spacing:-.055em; line-height:1.1; margin:14px 0 }
+.skyline { position:absolute; width:46%; right:2%; bottom:0 }
+.panel { padding:clamp(20px,3vw,32px); border:1px solid #dee4df; border-radius:20px; background:white }
+h2 { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:660; letter-spacing:-.02em }
+.badge,.refresh { display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:600 }
+.badge { padding:6px 11px; border-radius:24px; background:#f1f5f9 }
+.Connected { background:#daf5e8; color:#065748 }
+.Unavailable { background:#ffebe9; color:#892525 }
+.refresh { cursor:pointer; margin-top:22px; border-radius:10px; padding:10px 16px; background:var(--teal); color:white }
+.refresh:hover { background:#12443e }
+.refresh:disabled { opacity:.65; cursor:wait }
+.toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:#133744; color:white; padding:12px 20px; border-radius:12px; width:max-content; max-width:94% }
+@media (max-width:860px) {
+  .hero { padding-bottom:0 }
+  .skyline { position:relative; width:min(320px,90%); right:0; margin-left:auto }
+}
+.panel h1 { font-size:clamp(28px,4vw,42px); overflow-wrap:anywhere }
+.panel { min-width:0; overflow-wrap:anywhere }
+.hero:has(form) { padding-bottom:32px }
+.hero:has(form) .skyline { left:0 }
+.board-form { display:grid; gap:16px; grid-template-columns:minmax(0,1fr) }
+.board-form label, legend { font-weight:600 }
+.board-form :is(input:not([type=radio]),textarea) { display:block; width:100%; margin-top:6px; padding:10px; border:1px solid #738889; border-radius:8px; font-weight:400 }
+.board-form [aria-invalid=true] { border-color:#932717 }
+.field-errors { color:#932717; font-size:14px; margin-top:-10px }
+.password-requirements { display:grid; gap:4px; font-size:14px; margin-top:-10px }
+.password-rule { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px }
+.password-rule[data-state=met] { color:#065748 }
+.password-rule[data-state=required] { color:#932717 }
+.password-rule[data-state=neutral] { color:#536b70 }
+.board-form input::file-selector-button { cursor:pointer; font-weight:600; margin-right:12px; color:#065748 }
+.board-form a { text-decoration:underline; color:#065748 }
+.board-form .refresh { margin:0; justify-content:center }
+[role=alert] { color:#932717; background:#ffefeb; border-radius:8px; padding:12px }
+.rail { align-self:start; background:#133744; color:white; border-radius:16px; padding:20px; display:flex; flex-wrap:wrap; gap:18px }
+.rail strong { width:100%; color:#8ce1cd }
+.rail a { display:flex; gap:8px; align-items:center }
+.rail a:focus-visible { outline-color:#8ce1cd }
+.card-grid > *, .badge { min-width:0; overflow-wrap:anywhere }
+main h1, dialog h2 { overflow-wrap:anywhere }
+@media (max-width:640px) {
+  .panel table { table-layout:fixed; font-size:14px }
+  .panel table th:last-child { width:36% }
+  .panel table :is(th,td,button) { overflow-wrap:anywhere; white-space:normal; max-width:100% }
+  .panel table button { padding-inline:4px }
+}
+.rail a:hover { text-decoration:underline }
+.rail svg { width:18px }
+.listing-form select { display:block; margin-top:6px; padding:10px; border:1px solid #738889; border-radius:8px; width:100%; background:white }
+.listing-form > div { min-width:0 }
+.listing-form .wide { grid-column:1/-1 }
+.listing-form [aria-invalid=true] { border-color:#932717 }
+.posting span { display:inline-flex; align-items:center; gap:6px }
+.posting svg { width:16px; color:#09675f }
+.posting button { cursor:pointer }
+.posting button:hover,.posting a:hover { text-decoration:underline }
+.job-dialog { margin:auto; width:min(420px,90%); color:#133744 }
+.job-dialog::backdrop { background:#133744a6 }
+@media (min-width:900px) { .listing-form { grid-template-columns:repeat(2,minmax(0,1fr)) } }

@@ -1,0 +1,104 @@
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: local
+    receivers:
+      - uid: capture
+        type: email
+        disableResolveMessage: false
+        settings:
+          addresses: demo@example.invalid
+policies:
+  - orgId: 1
+    receiver: local
+    group_by: [alertname,job]
+    group_wait: 5s
+    group_interval: 10s
+    repeat_interval: 1h
+groups:
+  - orgId: 1
+    name: services
+    folder: PNDC
+    interval: 10s
+    rules:
+      - uid: jbUnavailable
+        title: Unavailable
+        condition: B
+        for: 30s
+        noDataState: Alerting
+        execErrState: Error
+        data:
+          - refId: A
+            datasourceUid: pndc
+            relativeTimeRange: {from: 180, to: 0}
+            model:
+              refId: A
+              instant: true
+              range: false
+              expr: '(1 - (up * on(job,instance) jb_ready or up * 0)) or absent(up{job="api"}) or absent(up{job="resume"})'
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              refId: B
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+                  operator: {type: and}
+                  reducer: {type: last}
+                  query: {params: [B]}
+                  type: query
+      - uid: jbErrors
+        title: Errors
+        condition: B
+        for: 10s
+        noDataState: Alerting
+        execErrState: Error
+        data:
+          - refId: A
+            datasourceUid: pndc
+            relativeTimeRange: {from: 180, to: 0}
+            model:
+              refId: A
+              instant: true
+              range: false
+              expr: '(increase(jb_errors_total[2m])/clamp_min(increase(jb_duration_seconds_count[2m]),1)) * (increase(jb_duration_seconds_count[2m]) >= bool 20)'
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              refId: B
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [0.05]}
+                  operator: {type: and}
+                  reducer: {type: last}
+                  query: {params: [B]}
+                  type: query
+      - uid: jbLatency
+        title: Latency
+        condition: B
+        for: 10s
+        noDataState: Alerting
+        execErrState: Error
+        data:
+          - refId: A
+            datasourceUid: pndc
+            relativeTimeRange: {from: 180, to: 0}
+            model:
+              refId: A
+              instant: true
+              range: false
+              expr: '(histogram_quantile(0.95,rate(jb_duration_seconds_bucket[1m])) and rate(jb_duration_seconds_count[1m]) > 0) or up * 0'
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              refId: B
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [2]}
+                  operator: {type: and}
+                  reducer: {type: last}
+                  query: {params: [B]}
+                  type: query

@@ -1,0 +1,2301 @@
+{
+  "info": {
+    "name": "Job Board M7 disposable local workflow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register candidate",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"role\":\"Candidate\",\"email\":\"{{candidateEmail}}\",\"password\":\"{{candidatePassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"candidateId\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in candidate",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{candidateEmail}}\",\"password\":\"{{candidatePassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.variables.set(\"candidateToken\",pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Identity candidate",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().role).to.eql(\"Candidate\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register employer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"role\":\"Employer\",\"email\":\"{{employerEmail}}\",\"password\":\"{{employerPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"employerId\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in employer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{employerEmail}}\",\"password\":\"{{employerPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.variables.set(\"employerToken\",pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Identity employer",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().role).to.eql(\"Employer\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register foreign",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"role\":\"Employer\",\"email\":\"{{foreignEmail}}\",\"password\":\"{{foreignPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"foreignId\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in foreign",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{foreignEmail}}\",\"password\":\"{{foreignPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.variables.set(\"foreignToken\",pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Identity foreign",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{foreignToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().role).to.eql(\"Employer\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in admin",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{adminEmail}}\",\"password\":\"{{adminPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.variables.set(\"adminToken\",pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Identity admin",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().role).to.eql(\"Administrator\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "No public administrator",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"role\":\"Administrator\",\"email\":\"{{foreignEmail}}\",\"password\":\"{{foreignPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/categories",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.variables.set(\"cat\",pm.response.json()[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create company",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/employer/company",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Demo studio\",\"location\":\"Lahore\",\"description\":\"Example\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Company",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employer/company",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logo",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/employer/company/logo",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "logo.png"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public logo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/companies/{{employerId}}/logo",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publish P",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employer/jobs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Studio {{run}} P\",\"description\":\"Synthetic example\",\"categoryId\":\"{{cat}}\",\"location\":\"Lahore\",\"jobType\":\"full-time\",\"requiredSkills\":[\"Design\"],\"minSalary\":50000,\"maxSalary\":80000,\"deadlineDate\":\"{{deadline}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"P\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publish S",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employer/jobs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Studio {{run}} S\",\"description\":\"Synthetic example\",\"categoryId\":\"{{cat}}\",\"location\":\"Lahore\",\"jobType\":\"full-time\",\"requiredSkills\":[\"Design\"],\"minSalary\":50000,\"maxSalary\":80000,\"deadlineDate\":\"{{deadline}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"S\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publish H",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employer/jobs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Studio {{run}} H\",\"description\":\"Synthetic example\",\"categoryId\":\"{{cat}}\",\"location\":\"Lahore\",\"jobType\":\"full-time\",\"requiredSkills\":[\"Design\"],\"minSalary\":50000,\"maxSalary\":80000,\"deadlineDate\":\"{{deadline}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"H\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publish R",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employer/jobs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Studio {{run}} R\",\"description\":\"Synthetic example\",\"categoryId\":\"{{cat}}\",\"location\":\"Lahore\",\"jobType\":\"full-time\",\"requiredSkills\":[\"Design\"],\"minSalary\":50000,\"maxSalary\":80000,\"deadlineDate\":\"{{deadline}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"R\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publish W",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employer/jobs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Studio {{run}} W\",\"description\":\"Synthetic example\",\"categoryId\":\"{{cat}}\",\"location\":\"Lahore\",\"jobType\":\"full-time\",\"requiredSkills\":[\"Design\"],\"minSalary\":50000,\"maxSalary\":80000,\"deadlineDate\":\"{{deadline}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"W\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publish X",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employer/jobs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Studio {{run}} X\",\"description\":\"Synthetic example\",\"categoryId\":\"{{cat}}\",\"location\":\"Lahore\",\"jobType\":\"full-time\",\"requiredSkills\":[\"Design\"],\"minSalary\":50000,\"maxSalary\":80000,\"deadlineDate\":\"{{deadline}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"X\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publish Y",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employer/jobs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Studio {{run}} Y\",\"description\":\"Synthetic example\",\"categoryId\":\"{{cat}}\",\"location\":\"Lahore\",\"jobType\":\"full-time\",\"requiredSkills\":[\"Design\"],\"minSalary\":50000,\"maxSalary\":80000,\"deadlineDate\":\"{{deadline}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"Y\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Foreign edit",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/employer/jobs/{{X}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{foreignToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Studio {{run}}\",\"description\":\"Synthetic example\",\"categoryId\":\"{{cat}}\",\"location\":\"Lahore\",\"jobType\":\"full-time\",\"requiredSkills\":[\"Design\"],\"minSalary\":50000,\"maxSalary\":80000,\"deadlineDate\":\"{{deadline}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edit",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/employer/jobs/{{X}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Studio {{run}}\",\"description\":\"Synthetic example\",\"categoryId\":\"{{cat}}\",\"location\":\"Lahore\",\"jobType\":\"full-time\",\"requiredSkills\":[\"Design\"],\"minSalary\":50000,\"maxSalary\":80000,\"deadlineDate\":\"{{deadline}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Owner list",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employer/jobs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Owner detail",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employer/jobs/{{P}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Close",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employer/jobs/{{X}}/close",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"2\""
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/employer/jobs/{{Y}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Overlap",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs?q=TuDiO%20{{run}}&minSalary=80000",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().total).to.eql(5)});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exclude",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs?q=TuDiO%20{{run}}&minSalary=80001",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().total).to.eql(0)});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reset",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs?q=TuDiO%20{{run}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().total).to.eql(5)});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Page two",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs?q=TuDiO%20{{run}}&page=2&pageSize=2",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().total).to.eql(5)});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public detail",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs/{{P}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookmark 201",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/candidate/saved/{{P}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookmark 200",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/candidate/saved/{{P}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Only one",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/candidate/saved",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().total).to.eql(1)});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unsave",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/candidate/saved/{{P}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/candidate/profile",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complete",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/candidate/profile",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"Demo Graduate\",\"headline\":\"Designer\",\"skills\":[\"Design\"]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upload",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/candidate/profile/resume",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"2\""
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "profile.pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile PDF",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/candidate/profile/resume",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apply P",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{P}}/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "coverLetter",
+              "type": "text",
+              "value": "Synthetic letter"
+            },
+            {
+              "key": "resume",
+              "type": "file",
+              "src": "alternate.pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"aP\",pm.response.json().id);",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().status).to.eql(\"Pending\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apply S",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{S}}/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "coverLetter",
+              "type": "text",
+              "value": "Synthetic letter"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"aS\",pm.response.json().id);",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().status).to.eql(\"Pending\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apply H",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{H}}/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "coverLetter",
+              "type": "text",
+              "value": "Synthetic letter"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"aH\",pm.response.json().id);",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().status).to.eql(\"Pending\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apply R",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{R}}/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "coverLetter",
+              "type": "text",
+              "value": "Synthetic letter"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"aR\",pm.response.json().id);",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().status).to.eql(\"Pending\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apply W",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{W}}/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "coverLetter",
+              "type": "text",
+              "value": "Synthetic letter"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.variables.set(\"aW\",pm.response.json().id);",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().status).to.eql(\"Pending\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Replace PDF",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/candidate/profile/resume",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"3\""
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "replacement.pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Snapshot",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/applications/{{aP}}/resume",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Snapshot matches override\",()=>pm.expect(pm.response.stream.toString(\"base64\")).to.eql(pm.environment.get(\"alternateBase64\")))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Foreign file",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/applications/{{aP}}/resume",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{foreignToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Job applicants",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employer/jobs/{{P}}/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Applicants",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employer/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Review",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employer/applications/{{aP}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "S to Shortlisted",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/employer/applications/{{aS}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Shortlisted\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "H to Hired",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/employer/applications/{{aH}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Hired\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "R to Rejected",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/employer/applications/{{aR}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Rejected\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdraw W",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/candidate/applications/{{aW}}/withdraw",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdraw S",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/candidate/applications/{{aS}}/withdraw",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "No resubmission",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{W}}/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "coverLetter",
+              "type": "text",
+              "value": "Synthetic letter"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/users",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Postings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/jobs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Suspend",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/admin/users/{{employerId}}/suspend",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Revoked",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\",()=>pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hidden",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs/{{P}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdraw P",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/candidate/applications/{{aP}}/withdraw",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Restore",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/admin/users/{{employerId}}/reinstate",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in employer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{employerEmail}}\",\"password\":\"{{employerPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.variables.set(\"employerToken\",pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdraw P",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/candidate/applications/{{aP}}/withdraw",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"1\""
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "S to Pending",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/employer/applications/{{aS}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"2\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Pending\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "H to Pending",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/employer/applications/{{aH}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"2\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Pending\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "R to Pending",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/employer/applications/{{aR}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"2\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Pending\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "W to Pending",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/employer/applications/{{aW}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employerToken}}"
+          },
+          {
+            "key": "If-Match",
+            "value": "\"2\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Pending\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Remove listing",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/admin/jobs/{{S}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Frozen",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/candidate/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.expect(pm.response.json().items.find(x=>x.id===pm.variables.get(\"aS\")).readOnly).to.eql(true)});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Erase owner",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/admin/users/{{employerId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Anonymous",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/candidate/applications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Response contract\",()=>{pm.response.json().items.forEach(x=>pm.expect(Object.keys(x).sort()).to.eql([\"applicationDate\",\"historyRef\",\"status\"]))});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logged out",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidateToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\",()=>pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Erase foreign",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/admin/users/{{foreignId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Erase candidate",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/admin/users/{{candidateId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
