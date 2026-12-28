@@ -23,6 +23,8 @@ public sealed class ResumeClient(HttpClient http, LocalFileStorage local, IHttpC
             {
                 if(attempt>0) await Task.Delay(100,deadline.Token);
                 using var request=new HttpRequestMessage(method,path);
+                using var span=PndcTelemetry.Source.StartActivity("resume.http",System.Diagnostics.ActivityKind.Client);
+                if(span!=null) request.Headers.Add("traceparent",span.Id);
                 if(data!=null)
                 {
                     request.Content=new ByteArrayContent(data);

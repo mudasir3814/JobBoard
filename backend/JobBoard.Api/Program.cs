@@ -104,6 +104,8 @@ if (args.Contains("--seed-development"))
     }
     return;
 }
+PndcTelemetry.Instrument(app,"jobboard-api",ctx =>
+    ctx.RequestServices.GetRequiredService<IReadiness>().CheckAsync(ctx.RequestAborted));
 if (app.Environment.IsProduction()) app.UseMiddleware<SecurityHeaders>();
 app.UseHttpsRedirection();
 app.UseMiddleware<ProblemMiddleware>();

@@ -52,6 +52,7 @@ public sealed class EncryptedResumeStore(string home)
 
     public int Put(string key,byte[] pdf)
     {
+        using var span=PndcTelemetry.Source.StartActivity("pdf.store");
         lock(gate)
         {
             string path=ObjectPath(key);
@@ -81,6 +82,7 @@ public sealed class EncryptedResumeStore(string home)
 
     public byte[]? Read(string key)
     {
+        using var span=PndcTelemetry.Source.StartActivity("pdf.read");
         lock(gate)
         {
             string path=ObjectPath(key);

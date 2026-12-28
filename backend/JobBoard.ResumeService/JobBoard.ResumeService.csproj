@@ -6,6 +6,8 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../PndcTelemetry.cs" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
     <PackageReference Include="PdfPig" Version="0.1.16" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
     <Compile Include="../JobBoard.Api/FileStorage/ResumeTransport.cs" Link="ResumeTransport.cs" />

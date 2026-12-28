@@ -26,6 +26,7 @@ public class ResumeHost
         builder.Logging.AddFilter("Microsoft.AspNetCore",LogLevel.Warning);
         builder.WebHost.ConfigureKestrel(k=>
         {
+            if(builder.Configuration["PndcEndpoint"]!=null) k.ListenAnyIP(9464);
             var address=builder.Configuration["ResumeContainer"]=="1" ?
                 System.Net.IPAddress.Any : System.Net.IPAddress.Loopback;
             k.Listen(address,builder.Configuration.GetValue("ResumePort",7443),endpoint=>endpoint.UseHttps(tls=>
@@ -41,6 +42,8 @@ public class ResumeHost
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
         var app=builder.Build();
+        PndcTelemetry.Instrument(app,"jobboard-resume",ctx =>
+            Task.FromResult(ctx.RequestServices.GetRequiredService<EncryptedResumeStore>().Ready()));
         app.Use(async (ctx,next)=>
         {
             var peer=ctx.Connection.ClientCertificate;
