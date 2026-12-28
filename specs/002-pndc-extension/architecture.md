@@ -1,6 +1,6 @@
 ﻿# Proposed architecture decision — private PDF service
 
-Status proposed. The [001 plan](../001-job-board/plan.md) explicitly excludes distributed services and uses one API. PN04 and instructor R4.1 require a scoped successor decision for 002. Preserve 001 verbatim.
+T171 review 2026-12-28. Requester confirmed team approval under Principle III. Three logical tiers and database ownership remain intact. No amendment needed. Live cutover requires separate approval. The [001 plan](../001-job-board/plan.md) explicitly excludes distributed services and uses one API. PN04 and instructor R4.1 require a scoped successor decision for 002. Preserve 001 verbatim.
 
 ## Governance
 
@@ -8,7 +8,7 @@ Proposed interpretation of [principle III](../../.specify/memory/constitution.md
 
 > The application tier may include one independently deployed private resume API. JobBoard.Api remains the sole browser-facing business API, authority for role and ownership checks and sole application client of PostgreSQL. The private API owns PDF content protection and storage only.
 
-Three logical tiers still satisfy III under this interpretation. Record team approval or rejection and rationale in the extension review history. If the team requires a single application process under III, propose the quoted text as a formal amendment before P2. Document impact on III, IV, VI and VIII, migration below, costs, approval, version/date and aligned AGENTS instructions under existing governance. Until resolved, P2 is blocked. No constitution or 001 amendment has been applied.
+Three logical tiers still satisfy III under this interpretation. Record team approval or rejection and rationale in the extension review history. If the team requires a single application process under III, propose the quoted text as a formal amendment before P2. Document impact on III, IV, VI and VIII, migration below, costs, approval, version/date and aligned AGENTS instructions under existing governance. The approved interpretation resolves the entry gate. No constitution or 001 amendment has been applied.
 
 ## Boundaries
 
